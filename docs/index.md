@@ -2,7 +2,7 @@
 
 {{DESCRIPCION_CORTA}}
 
-**Repositorio:** [upeu271/271siglacurso-corp-proyecto](https://github.com/upeu271/271siglacurso-corp-proyecto)
+**Repositorio:** [upeu271/271poo-corp-mimarket](https://upeu271.github.io/271poo-corp-mimarket)
 
 ## Producto del curso
 
