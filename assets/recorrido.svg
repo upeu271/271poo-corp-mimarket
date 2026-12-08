@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="900" height="300" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="18" width="160" height="30" rx="8" fill="#ED8B00" fill-opacity="0.12" stroke="#ED8B00"/>
+<text x="100.0" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#ED8B00">Unidad 1 · Fundamentos</text>
+<rect x="200" y="18" width="320" height="30" rx="8" fill="#3C78D8" fill-opacity="0.12" stroke="#3C78D8"/>
+<text x="360.0" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#3C78D8">Unidad 2 · Escritorio, GUI y persistencia</text>
+<rect x="560" y="18" width="320" height="30" rx="8" fill="#157347" fill-opacity="0.12" stroke="#157347"/>
+<text x="720.0" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#157347">Unidad 3 · Proyecto integrador</text>
+<line x1="90" y1="110" x2="810" y2="110" stroke="#d0d7de" stroke-width="6" stroke-linecap="round"/>
+<line x1="90" y1="110" x2="810" y2="110" stroke="#526CFE" stroke-width="6" stroke-linecap="round" stroke-dasharray="720" stroke-dashoffset="720"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="720;720;540;540;360;360;180;180;0;0" keyTimes="0;.12;.2;.32;.4;.52;.6;.72;.8;1"/></line>
+<circle cx="90" cy="110" r="22" fill="#ffffff" stroke="#ED8B00" stroke-width="4"/>
+<text x="90" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#ED8B00">1</text>
+<text x="90" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">POO en consola</text>
+<g opacity="0.3"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="1;0.3" keyTimes="0;0.2"/><rect x="8" y="150" width="164" height="110" rx="10" fill="#ED8B00" fill-opacity="0.10" stroke="#ED8B00" stroke-width="2"/><text x="90" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#ED8B00">S1–S6</text><text x="90" y="210" text-anchor="middle" font-size="12.5" fill="#1f2328">modelo de dominio</text><text x="90" y="232" text-anchor="middle" font-size="12.5" fill="#1f2328">CRUD en memoria</text></g>
+<circle cx="270" cy="110" r="22" fill="#ffffff" stroke="#3C78D8" stroke-width="4"/>
+<text x="270" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#3C78D8">2</text>
+<text x="270" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">JavaFX y capas</text>
+<g opacity="0.3"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0.3;1;0.3" keyTimes="0;0.2;0.4"/><rect x="188" y="150" width="164" height="110" rx="10" fill="#3C78D8" fill-opacity="0.10" stroke="#3C78D8" stroke-width="2"/><text x="270" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#3C78D8">S7–S8</text><text x="270" y="210" text-anchor="middle" font-size="12.5" fill="#1f2328">vistas FXML · MVC</text><text x="270" y="232" text-anchor="middle" font-size="12.5" fill="#1f2328">inyección de dependencias</text></g>
+<circle cx="450" cy="110" r="22" fill="#ffffff" stroke="#3C78D8" stroke-width="4"/>
+<text x="450" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#3C78D8">3</text>
+<text x="450" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Persistencia</text>
+<g opacity="0.3"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0.3;1;0.3" keyTimes="0;0.4;0.6"/><rect x="368" y="150" width="164" height="110" rx="10" fill="#3C78D8" fill-opacity="0.10" stroke="#3C78D8" stroke-width="2"/><text x="450" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#3C78D8">S9–S12</text><text x="450" y="210" text-anchor="middle" font-size="12.5" fill="#1f2328">JDBC · H2 · validación</text><text x="450" y="232" text-anchor="middle" font-size="12.5" fill="#1f2328">venta cabecera–detalle</text></g>
+<circle cx="630" cy="110" r="22" fill="#ffffff" stroke="#157347" stroke-width="4"/>
+<text x="630" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#157347">4</text>
+<text x="630" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Acceso y comprobantes</text>
+<g opacity="0.3"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0.3;1;0.3" keyTimes="0;0.6;0.8"/><rect x="548" y="150" width="164" height="110" rx="10" fill="#157347" fill-opacity="0.10" stroke="#157347" stroke-width="2"/><text x="630" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#157347">S13–S14</text><text x="630" y="210" text-anchor="middle" font-size="12.5" fill="#1f2328">login · perfiles · idiomas</text><text x="630" y="232" text-anchor="middle" font-size="12.5" fill="#1f2328">PDF · reportes · jpackage</text></g>
+<circle cx="810" cy="110" r="22" fill="#ffffff" stroke="#157347" stroke-width="4"/>
+<text x="810" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#157347">5</text>
+<text x="810" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Sustentación</text>
+<g opacity="0.3"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0.3;1" keyTimes="0;0.8"/><rect x="728" y="150" width="164" height="110" rx="10" fill="#157347" fill-opacity="0.10" stroke="#157347" stroke-width="2"/><text x="810" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#157347">S15–S16</text><text x="810" y="210" text-anchor="middle" font-size="12.5" fill="#1f2328">SysVentas final</text><text x="810" y="232" text-anchor="middle" font-size="12.5" fill="#1f2328">defensa técnica</text></g>
+<circle r="11" cy="0" cx="0" fill="#526CFE" stroke="#ffffff" stroke-width="3"><animateMotion dur="10s" repeatCount="indefinite" path="M90,110 H810" calcMode="linear" keyPoints="0;0;.25;.25;.5;.5;.75;.75;1;1" keyTimes="0;.12;.2;.32;.4;.52;.6;.72;.8;1"/></circle>
+<text x="450" y="288" text-anchor="middle" font-size="12" fill="#57606a">SysVentas · MiMarket crece sesión a sesión</text></svg>
