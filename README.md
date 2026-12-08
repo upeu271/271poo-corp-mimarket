@@ -36,7 +36,7 @@
 
 ## Descripción general
 
-**SysVentas** es el proyecto de referencia del curso: un sistema de escritorio en Java para registrar las ventas de *MiMarket*, un minimarket de barrio. Este repositorio contiene la **guía interactiva** con la que cada estudiante lo construye sesión por sesión (con todo el código dentro de las guías) y, en [`proyecto/SysVentas`](proyecto/SysVentas), el **proyecto final terminado** como solución de referencia.
+**SysVentas** es el proyecto de referencia del curso: un sistema de escritorio en Java para registrar las ventas de *MiMarket*, un minimarket de barrio. Este repositorio contiene la **guía interactiva** con la que cada estudiante lo construye sesión por sesión (con todo el código dentro de las guías) y, en la rama [`dev-ProdFinal`](https://github.com/upeu271/271poo-corp-mimarket/tree/dev-ProdFinal/proyecto/SysVentas), el **proyecto final terminado** como solución de referencia.
 
 - **Unidad 1:** modelo de dominio orientado a objetos y CRUD en memoria desde consola.
 - **Unidad 2:** interfaz JavaFX por capas, inyección de dependencias, JDBC con H2 y venta cabecera–detalle.
@@ -95,14 +95,20 @@ mkdocs serve
 
 ## Proyecto final (solución de referencia)
 
-[`proyecto/SysVentas`](proyecto/SysVentas) es el sistema completo al terminar S14, el mismo que reconstruyen las guías. Úsalo para comparar tu avance cuando te atasques, no para copiarlo: en la sustentación cada integrante debe explicar y modificar su propio código.
+La rama [`dev-ProdFinal`](https://github.com/upeu271/271poo-corp-mimarket/tree/dev-ProdFinal/proyecto/SysVentas) guarda, en `proyecto/SysVentas`, el sistema completo al terminar S14, el mismo que reconstruyen las guías. Úsalo para comparar tu avance cuando te atasques, no para copiarlo: en la sustentación cada integrante debe explicar y modificar su propio código.
+
+Para obtenerlo:
+
+```powershell
+git clone -b dev-ProdFinal https://github.com/upeu271/271poo-corp-mimarket.git
+```
 
 Ejecutar desde IntelliJ: abre la carpeta `proyecto/SysVentas`, espera a que Maven descargue las dependencias y ejecuta `pe.edu.upeu.sysventas.App`. Usuario `admin`, clave `admin123`.
 
 Desde la terminal (Windows):
 
 ```powershell
-cd proyecto/SysVentas
+cd 271poo-corp-mimarket/proyecto/SysVentas
 .\mvnw.cmd javafx:run
 ```
 
