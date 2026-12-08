@@ -6,9 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Guía interactiva del curso Programación Orientada a Objetos 2027-1: construye SysVentas, el sistema de ventas de un minimarket, sesión por sesión.">
       
       
-        <link rel="canonical" href="https://upeu271.github.io/271siglacurso-corp-proyecto/sesiones/S16_Continuacion_Evaluacion/">
+        <meta name="author" content="David Mamani Pari">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271poo-corp-mimarket/sesiones/S16_Continuacion_Evaluacion/">
       
       
         <link rel="prev" href="../S15_Evaluacion_Unidad_3/">
@@ -23,11 +27,14 @@
     
     
   
-    <title>{{PROYECTO}} - S16 - Continuación de la evaluación de la Unidad III</title>
+    <title>POO · MiMarket (SysVentas) - S16 - Continuación de la evaluación</title>
   
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -46,6 +53,8 @@
       
     
     
+      <link rel="stylesheet" href="../../recursos/extra.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -55,7 +64,14 @@
   </head>
   
   
-    <body dir="ltr">
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -80,7 +96,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Cabecera">
-    <a href="../.." title="{{PROYECTO}}" class="md-header__button md-logo" aria-label="{{PROYECTO}}" data-md-component="logo">
+    <a href="../.." title="POO · MiMarket (SysVentas)" class="md-header__button md-logo" aria-label="POO · MiMarket (SysVentas)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,18 +110,44 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            {{PROYECTO}}
+            POO · MiMarket (SysVentas)
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              S16 - Continuación de la evaluación de la Unidad III
+              S16 - Continuación de la evaluación
             
           </span>
         </div>
       </div>
     </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
@@ -154,13 +196,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/upeu271/271siglacurso-corp-proyecto" title="Ir al repositorio" class="md-source" data-md-component="source">
+        <a href="https://github.com/upeu271/271poo-corp-mimarket" title="Ir al repositorio" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    upeu271/271siglacurso-corp-proyecto
+    upeu271/271poo-corp-mimarket
   </div>
 </a>
       </div>
@@ -190,23 +232,23 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="{{PROYECTO}}" class="md-nav__button md-logo" aria-label="{{PROYECTO}}" data-md-component="logo">
+    <a href="../.." title="POO · MiMarket (SysVentas)" class="md-nav__button md-logo" aria-label="POO · MiMarket (SysVentas)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    {{PROYECTO}}
+    POO · MiMarket (SysVentas)
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/upeu271/271siglacurso-corp-proyecto" title="Ir al repositorio" class="md-source" data-md-component="source">
+      <a href="https://github.com/upeu271/271poo-corp-mimarket" title="Ir al repositorio" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    upeu271/271siglacurso-corp-proyecto
+    upeu271/271poo-corp-mimarket
   </div>
 </a>
     </div>
@@ -246,6 +288,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="https://upeu271.github.io/271poo-corp-mimarket/interactivo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -255,10 +324,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -276,8 +345,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -477,88 +546,6 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Silabos
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Silabos
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../silabo_curso_2026_2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Silabo 2026-2
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
@@ -569,7 +556,7 @@
   <span class="md-ellipsis">
     
   
-    I. {{NOMBRE_UNIDAD_1}}
+    I. Fundamentos de la POO
   
 
     
@@ -585,7 +572,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    I. {{NOMBRE_UNIDAD_1}}
+    I. Fundamentos de la POO
   
 
           </label>
@@ -598,14 +585,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S01_Tema/" class="md-nav__link">
+      <a href="../S01_Entorno_Repaso_Fundamentos/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S1 - {{TEMA_S1}}
+    S1 - Entorno Java y repaso de fundamentos
   
 
     
@@ -626,14 +613,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S02_Tema/" class="md-nav__link">
+      <a href="../S02_Clases_Objetos_Encapsulamiento/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S2 - {{TEMA_S2}}
+    S2 - Clases, objetos y encapsulamiento
   
 
     
@@ -654,14 +641,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S03_Tema/" class="md-nav__link">
+      <a href="../S03_Modelado_Dominio_Relaciones/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S3 - {{TEMA_S3}}
+    S3 - Modelado del dominio y relaciones
   
 
     
@@ -682,14 +669,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S04_Tema/" class="md-nav__link">
+      <a href="../S04_Herencia_Interfaces_Polimorfismo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S4 - {{TEMA_S4}}
+    S4 - Herencia, interfaces y polimorfismo
   
 
     
@@ -710,14 +697,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../S05_Evaluacion_Unidad_1/" class="md-nav__link">
+      <a href="../S05_Genericos_Colecciones_CRUD/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S5 - Evaluación de la Unidad I
+    S5 - Genéricos, colecciones y CRUD en memoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../S06_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Evaluación de la Unidad I
   
 
     
@@ -763,7 +778,7 @@
   <span class="md-ellipsis">
     
   
-    II. {{NOMBRE_UNIDAD_2}}
+    II. Escritorio con GUI y persistencia
   
 
     
@@ -779,7 +794,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    II. {{NOMBRE_UNIDAD_2}}
+    II. Escritorio con GUI y persistencia
   
 
           </label>
@@ -792,14 +807,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S06_Tema/" class="md-nav__link">
+      <a href="../S07_JavaFX_MVC/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S6 - {{TEMA_S6}}
+    S7 - JavaFX y patrón MVC
   
 
     
@@ -820,14 +835,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S07_Tema/" class="md-nav__link">
+      <a href="../S08_Capas_DI_Componentes/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S7 - {{TEMA_S7}}
+    S8 - Capas, inyección de dependencias y componentes
   
 
     
@@ -848,14 +863,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S08_Tema/" class="md-nav__link">
+      <a href="../S09_JDBC_CRUD_Persistente/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S8 - {{TEMA_S8}}
+    S9 - JDBC y CRUD persistente
   
 
     
@@ -876,14 +891,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S09_Tema/" class="md-nav__link">
+      <a href="../S10_Validacion_Relaciones_Busqueda/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S9 - {{TEMA_S9}}
+    S10 - Validación, objetos relacionados y búsqueda
   
 
     
@@ -904,42 +919,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S10_Tema/" class="md-nav__link">
+      <a href="../S11_Flujo_Cabecera_Detalle/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S10 - {{TEMA_S10}}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../S11_Tema/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    S11 - {{TEMA_S11}}
+    S11 - Flujo cabecera–detalle: la venta
   
 
     
@@ -1015,7 +1002,7 @@
   <span class="md-ellipsis">
     
   
-    III. {{NOMBRE_UNIDAD_3}}
+    III. Proyecto integrador
   
 
     
@@ -1031,7 +1018,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    III. {{NOMBRE_UNIDAD_3}}
+    III. Proyecto integrador
   
 
           </label>
@@ -1044,14 +1031,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S13_Tema/" class="md-nav__link">
+      <a href="../S13_Acceso_Sesion_Personalizacion/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S13 - {{TEMA_S13}}
+    S13 - Acceso, sesión y personalización
   
 
     
@@ -1072,14 +1059,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../S14_Tema/" class="md-nav__link">
+      <a href="../S14_Comprobantes_Reportes_Distribucion/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    S14 - {{TEMA_S14}}
+    S14 - Comprobantes, reportes y distribución
   
 
     
@@ -1144,7 +1131,7 @@
   <span class="md-ellipsis">
     
   
-    S16 - Continuación de la evaluación de la Unidad III
+    S16 - Continuación de la evaluación
   
 
     
@@ -1162,7 +1149,7 @@
   <span class="md-ellipsis">
     
   
-    S16 - Continuación de la evaluación de la Unidad III
+    S16 - Continuación de la evaluación
   
 
     
@@ -1221,10 +1208,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-reflexion-final-individual" class="md-nav__link">
+  <a href="#4-reflexion-tecnica-final-individual" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Reflexión final individual
+        4. Reflexión técnica final individual
       
     </span>
   </a>
@@ -1329,10 +1316,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-reflexion-final-individual" class="md-nav__link">
+  <a href="#4-reflexion-tecnica-final-individual" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Reflexión final individual
+        4. Reflexión técnica final individual
       
     </span>
   </a>
@@ -1381,16 +1368,22 @@
   
 
 
-<h1 id="s16-continuacion-de-la-evaluacion-de-la-unidad-iii">S16 - Continuación de la Evaluación de la Unidad III<a class="headerlink" href="#s16-continuacion-de-la-evaluacion-de-la-unidad-iii" title="Permanent link">&para;</a></h1>
+<h1 id="s16-continuacion-de-la-evaluacion-de-la-unidad-iii">S16 - Continuación de la evaluación de la Unidad III<a class="headerlink" href="#s16-continuacion-de-la-evaluacion-de-la-unidad-iii" title="Permanent link">&para;</a></h1>
+<p><em>Por: David Mamani Pari - 2027</em></p>
+<p><a class="md-button md-button--primary" href="../../interactivo/s16/" target="_blank">🧩 Lista de entrega interactiva</a></p>
+<div class="admonition quote">
+<p class="admonition-title">Para empezar</p>
+<p>«He peleado la buena batalla, he acabado la carrera, he guardado la fe» (2 Timoteo 4:7, RVR1960).</p>
+</div>
 <h2 id="1-proposito-de-la-sesion">1. Propósito de la sesión<a class="headerlink" href="#1-proposito-de-la-sesion" title="Permanent link">&para;</a></h2>
-<p>No agrega contenido ni rúbrica nueva: es la continuación de <a href="../S15_Evaluacion_Unidad_3/">S15</a>, para:</p>
+<p>No agrega contenido ni rúbrica nueva: es la continuación de <a href="../S15_Evaluacion_Unidad_3/">S15</a> (del 28/06 al 03/07/2027), para:</p>
 <ol>
-<li>Completar sustentaciones o evaluaciones pendientes, con el mismo rigor que S15.</li>
+<li>Realizar, según corresponda, la evaluación final individual o las sustentaciones pendientes mediante demostración, preguntas técnicas y revisión de evidencias.</li>
 <li>Para quienes ya sustentaron: entregar la versión final con las observaciones del jurado incorporadas.</li>
 </ol>
 <p>El producto y la rúbrica son los mismos: <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>.</p>
 <h2 id="2-para-equipos-o-integrantes-pendientes-de-sustentar">2. Para equipos o integrantes pendientes de sustentar<a class="headerlink" href="#2-para-equipos-o-integrantes-pendientes-de-sustentar" title="Permanent link">&para;</a></h2>
-<p>Repiten la secuencia de la sustentación de S15. No hay una versión reducida de la exigencia.</p>
+<p>Repiten la secuencia de la sustentación de S15 (presentación, demo, preguntas individuales). No hay una versión reducida de la exigencia.</p>
 <h2 id="3-para-equipos-que-ya-sustentaron-en-s15">3. Para equipos que ya sustentaron en S15<a class="headerlink" href="#3-para-equipos-que-ya-sustentaron-en-s15" title="Permanent link">&para;</a></h2>
 <p><strong>Tabla 1. Cierre del producto final</strong></p>
 <table>
@@ -1402,25 +1395,39 @@
 </thead>
 <tbody>
 <tr>
-<td>Producto final</td>
-<td>Observaciones del jurado incorporadas, con evidencia actualizada.</td>
+<td>Instalador</td>
+<td>Generado con <code>jpackage</code> desde la última versión; probado en otra computadora.</td>
 </tr>
 <tr>
-<td>Documentación</td>
-<td>Publicada, navegable y alineada con el producto.</td>
+<td>Manual de usuario</td>
+<td>Una sección por pantalla, con capturas actualizadas y el guion de uso principal.</td>
+</tr>
+<tr>
+<td>Aporte individual</td>
+<td>Tabla por integrante con funcionalidades, archivos y commits enlazados.</td>
+</tr>
+<tr>
+<td>Correcciones</td>
+<td>Cada observación del jurado con su commit de corrección.</td>
 </tr>
 <tr>
 <td>Repositorio</td>
-<td>Topics vigentes y sin archivos que no deben versionarse; verificado sobre el remoto.</td>
+<td>Sin carpeta <code>data/</code>, <code>target/</code> ni credenciales reales; <code>README</code> vigente.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="4-reflexion-final-individual">4. Reflexión final individual<a class="headerlink" href="#4-reflexion-final-individual" title="Permanent link">&para;</a></h2>
-<p>De 12 a 20 líneas: aprendizajes (con evidencia), limitaciones (con la prueba que las muestra) y mejoras futuras (con la métrica que debería cambiar).</p>
+<h2 id="4-reflexion-tecnica-final-individual">4. Reflexión técnica final individual<a class="headerlink" href="#4-reflexion-tecnica-final-individual" title="Permanent link">&para;</a></h2>
+<p>De 12 a 20 líneas en el <code>README</code> (sección <em>Reflexión final</em>):</p>
+<ul>
+<li><strong>Aprendizajes</strong>, con evidencia (un commit, una clase, una prueba).</li>
+<li><strong>Limitaciones</strong> del sistema, con la prueba que las muestra.</li>
+<li><strong>Mejoras futuras</strong>, con la métrica que debería cambiar (tiempo de venta, errores de caja, etc.).</li>
+<li>¿Cómo este proyecto sirvió a las personas de un negocio real? (servicio y propósito).</li>
+</ul>
 <h2 id="5-rubrica-de-evaluacion">5. Rúbrica de evaluación<a class="headerlink" href="#5-rubrica-de-evaluacion" title="Permanent link">&para;</a></h2>
 <p>La misma de S15, en <a href="../../proyecto-sello/u3-producto/"><code>u3-producto.md</code></a>.</p>
 <h2 id="6-cierre-academico">6. Cierre académico<a class="headerlink" href="#6-cierre-academico" title="Permanent link">&para;</a></h2>
-<p>{{CIERRE_DEL_CURSO}}</p>
+<p>Empezaste el curso con dos listas paralelas que se desalineaban (S1) y lo terminas con un sistema por capas, persistente, seguro y distribuible. Lo más valioso no es el código de <code>SysVentas</code>, sino el <strong>criterio</strong> que lo produjo: encapsular, separar responsabilidades, programar contra interfaces, proteger los datos y pensar en la persona que usará el sistema. Sigue construyendo con excelencia y al servicio de los demás.</p>
 
 
 
@@ -1438,6 +1445,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -1450,6 +1459,30 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../S15_Evaluacion_Unidad_3/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: S15 - Evaluación de la Unidad III">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                S15 - Evaluación de la Unidad III
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -1476,7 +1509,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

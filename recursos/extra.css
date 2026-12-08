@@ -1,0 +1,20 @@
+/* Ajustes visuales de las guías POO · MiMarket */
+
+/* Botones de la portada con algo de aire */
+.md-typeset .md-button { margin: .25rem .4rem .25rem 0; }
+
+/* Tablas de calendario y rúbricas: más compactas y sin cortar palabras */
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) td { vertical-align: top; }
+
+/* Bloques de código largos: altura máxima con scroll */
+.md-typeset pre > code { max-height: 36rem; }
+
+/* Líneas resaltadas en el código (hl_lines) más visibles */
+.md-typeset .highlight .hll { background-color: rgba(255, 193, 7, .22); }
+
+/* Listas de tareas: separación entre pasos */
+.md-typeset .task-list-item { margin-bottom: .2rem; }
+
+/* Diagramas mermaid centrados */
+.md-typeset .mermaid { text-align: center; }

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S1 · Entorno Java y repaso de fundamentos · POO MiMarket</title>
+  <meta name="description" content="Prepara el entorno Java (JDK 21, IntelliJ, Maven, Git) y descubre por qué las listas paralelas motivan el uso de objetos.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Sesión 1 · <span data-dato="fecha"></span></span>
+      <h1>Entorno Java y repaso de fundamentos</h1>
+      <p>Sigue el camino de tu código desde el archivo <code>.java</code> hasta la JVM y GitHub. Después, en el laboratorio, rompe un inventario hecho con <strong>listas paralelas</strong> y descubre por qué necesitamos objetos.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del código fuente al pull request</h2>
+      <p class="bajada">Cada caja es una herramienta del ecosistema que configuras hoy. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Ecosistema Java de la sesión</title>
+          <desc id="svg-desc">Código fuente, compilador javac, bytecode, JVM, Maven y Git/GitHub de izquierda a derecha.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: desalinea las listas paralelas</h2>
+      <p class="bajada">Elimina un producto. Si "olvidas" actualizar el arreglo de stock, el inventario miente. Después compáralo con una lista de objetos.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" data-lab onsubmit="return false">
+          <div class="campo">
+            <label for="pos">Posición a eliminar (0–3)</label>
+            <input id="pos" type="number" min="0" max="3" value="1">
+          </div>
+          <fieldset class="campo">
+            <legend>Arreglos que actualizas</legend>
+            <div class="opciones">
+              <label><input type="checkbox" name="arr" value="codigos" checked> codigos[]</label>
+              <label><input type="checkbox" name="arr" value="nombres" checked> nombres[]</label>
+              <label><input type="checkbox" name="arr" value="stock"> stock[] (¡lo olvidaste!)</label>
+            </div>
+          </fieldset>
+          <div class="lab-acciones">
+            <button class="boton primario" type="button" data-lab-eliminar>Eliminar</button>
+            <button class="boton" type="button" data-lab-reiniciar>Reiniciar</button>
+          </div>
+        </form>
+        <div class="tarjeta">
+          <h3>Listas paralelas</h3>
+          <div data-lab-paralelas></div>
+          <h3>Lista de objetos <code>List&lt;Producto&gt;</code></h3>
+          <div data-lab-objetos></div>
+          <div data-lab-estado></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 1;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "src",
+      "x": 92,
+      "y": 70,
+      "w": 125,
+      "h": 56,
+      "texto": ".java",
+      "sub": "código fuente"
+    },
+    {
+      "id": "javac",
+      "x": 235,
+      "y": 70,
+      "w": 125,
+      "h": 56,
+      "texto": "javac",
+      "sub": "compilador"
+    },
+    {
+      "id": "class",
+      "x": 378,
+      "y": 70,
+      "w": 125,
+      "h": 56,
+      "texto": ".class",
+      "sub": "bytecode"
+    },
+    {
+      "id": "jvm",
+      "x": 522,
+      "y": 70,
+      "w": 125,
+      "h": 56,
+      "texto": "JVM",
+      "sub": "ejecuta"
+    },
+    {
+      "id": "maven",
+      "x": 665,
+      "y": 70,
+      "w": 125,
+      "h": 56,
+      "texto": "Maven",
+      "sub": "pom.xml"
+    },
+    {
+      "id": "git",
+      "x": 808,
+      "y": 70,
+      "w": 125,
+      "h": 56,
+      "texto": "Git/GitHub",
+      "sub": "rama + PR"
+    }
+  ],
+  "flechas": [
+    [
+      "src",
+      "javac",
+      "ida"
+    ],
+    [
+      "javac",
+      "class",
+      "ida"
+    ],
+    [
+      "class",
+      "jvm",
+      "ida"
+    ],
+    [
+      "jvm",
+      "maven",
+      "ida"
+    ],
+    [
+      "maven",
+      "git",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Paradigmas: de instrucciones a objetos",
+    "activos": [],
+    "html": "<p>En <strong>programación estructurada<\/strong> organizas el programa en funciones que manipulan datos sueltos. En <strong>POO<\/strong> agrupas datos y comportamiento en <em>objetos<\/em> que colaboran.<\/p><p>Hoy todavía programas \"a la antigua\" para sentir el problema que la POO resuelve.<\/p>"
+  },
+  {
+    "titulo": "Escribes código fuente",
+    "activos": [
+      "src"
+    ],
+    "html": "<p>Creas el proyecto Maven <code>MiMarketConsola<\/code> con el paquete <code>pe.edu.upeu.sysventas<\/code>. Todo empieza en un archivo de texto:<\/p><div class=\"archivo\">RepasoFundamentos.java<\/div><pre><code>public class RepasoFundamentos {\n    public static void main(String[] args) {\n        System.out.println(&quot;Hola, MiMarket&quot;);\n    }\n}<\/code><\/pre>"
+  },
+  {
+    "titulo": "javac compila a bytecode",
+    "activos": [
+      "src",
+      "javac",
+      "class"
+    ],
+    "html": "<p><code>javac<\/code> revisa tipos y sintaxis y genera <code>.class<\/code> con <strong>bytecode<\/strong>: instrucciones para una máquina virtual, no para tu procesador. Si hay errores, aquí se detienen.<\/p>"
+  },
+  {
+    "titulo": "La JVM ejecuta en cualquier sistema",
+    "activos": [
+      "class",
+      "jvm"
+    ],
+    "html": "<p>La <strong>JVM<\/strong> carga el bytecode y lo ejecuta (con compilación JIT). Por eso el mismo <code>.class<\/code> corre en Windows, Linux o macOS: <em>write once, run anywhere<\/em>. Usamos <strong>JDK 21 LTS<\/strong>.<\/p>"
+  },
+  {
+    "titulo": "Maven organiza el proyecto",
+    "activos": [
+      "maven"
+    ],
+    "html": "<p><code>pom.xml<\/code> declara la versión de Java y las dependencias. Maven las descarga y compila siempre igual en todas las máquinas.<\/p><div class=\"archivo\">pom.xml<\/div><pre><code>&lt;properties&gt;\n    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;\n    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;\n&lt;/properties&gt;<\/code><\/pre>"
+  },
+  {
+    "titulo": "Git y GitHub guardan la historia",
+    "activos": [
+      "git"
+    ],
+    "html": "<p>Cada sesión trabajas en una rama <code>sNN-tema<\/code> y abres un <em>pull request<\/em> hacia <code>main<\/code>.<\/p><pre><code>git switch -c s01-entorno\ngit add .\ngit commit -m &quot;S1: repaso con listas paralelas&quot;\ngit push -u origin s01-entorno<\/code><\/pre>"
+  },
+  {
+    "titulo": "El problema de las listas paralelas",
+    "activos": [
+      "src",
+      "jvm"
+    ],
+    "html": "<p>El repaso guarda el inventario en arreglos separados que deben \"moverse juntos\":<\/p><pre><code>static String[] codigos = {&quot;P001&quot;, &quot;P002&quot;, &quot;P003&quot;, &quot;P004&quot;};\nstatic String[] nombres = {&quot;Leche Gloria 1 L&quot;, &quot;Arroz Costeño 1 kg&quot;, ...};\nstatic int[] stock = {24, 50, 12, 40};<\/code><\/pre><p>Si eliminas una posición en un arreglo y olvidas otro, los datos se <strong>desalinean<\/strong> sin ningún error. Pruébalo en el laboratorio.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Qué genera <code>javac<\/code> a partir de un archivo <code>.java<\/code>?",
+    "opciones": [
+      "Un ejecutable <code>.exe<\/code> para Windows",
+      "Un archivo <code>.class<\/code> con bytecode",
+      "Código máquina del procesador"
+    ],
+    "correcta": 1,
+    "explicacion": "javac produce bytecode independiente de la plataforma; la JVM lo ejecuta."
+  },
+  {
+    "texto": "¿Qué archivo declara la versión de Java y las dependencias del proyecto Maven?",
+    "opciones": [
+      "<code>module-info.java<\/code>",
+      "<code>pom.xml<\/code>",
+      "<code>.gitignore<\/code>"
+    ],
+    "correcta": 1,
+    "explicacion": "El POM (Project Object Model) describe el proyecto para Maven."
+  },
+  {
+    "texto": "Tras eliminar la posición 1 solo en <code>codigos<\/code> y <code>nombres<\/code>, el aceite muestra 50 de stock. ¿Por qué?",
+    "opciones": [
+      "Por un error de la JVM",
+      "Porque <code>stock[]<\/code> no se movió y quedó desalineado",
+      "Porque el arreglo es de tipo <code>int<\/code>"
+    ],
+    "correcta": 1,
+    "explicacion": "Las listas paralelas dependen de que tú mantengas los índices sincronizados a mano."
+  },
+  {
+    "texto": "¿Qué palabra permite que un método reciba una cantidad variable de argumentos?",
+    "opciones": [
+      "<code>int... numeros<\/code> (varargs)",
+      "<code>int[]... numeros<\/code>",
+      "<code>static<\/code>"
+    ],
+    "correcta": 0,
+    "explicacion": "Los varargs se declaran con tres puntos y dentro del método se usan como arreglo."
+  },
+  {
+    "texto": "¿Cuál es el flujo de trabajo con Git que sigues cada sesión?",
+    "opciones": [
+      "Trabajar siempre en <code>main<\/code>",
+      "Rama <code>sNN-tema<\/code> → commits → push → pull request",
+      "Subir un ZIP al aula virtual"
+    ],
+    "correcta": 1,
+    "explicacion": "Las ramas por sesión dejan un historial limpio y revisable."
+  },
+  {
+    "texto": "¿Para qué sirve un <em>breakpoint<\/em>?",
+    "opciones": [
+      "Para detener la ejecución y ver el valor de las variables",
+      "Para compilar más rápido",
+      "Para documentar con Javadoc"
+    ],
+    "correcta": 0,
+    "explicacion": "El depurador pausa en el breakpoint y te deja inspeccionar el estado paso a paso."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var BASE = [['P001', 'Leche Gloria 1 L', 24], ['P002', 'Arroz Costeño 1 kg', 50], ['P003', 'Aceite Primor 1 L', 12], ['P004', 'Azúcar Rubia 1 kg', 40]];
+    var codigos, nombres, stock, objetos;
+    function reiniciar() {
+      codigos = BASE.map(function (b) { return b[0]; });
+      nombres = BASE.map(function (b) { return b[1]; });
+      stock = BASE.map(function (b) { return b[2]; });
+      objetos = BASE.map(function (b) { return { codigo: b[0], nombre: b[1], stock: b[2] }; });
+      document.querySelector('[data-lab-estado]').innerHTML = '';
+      dibujar();
+    }
+    function real(cod) { var b = BASE.filter(function (x) { return x[0] === cod; })[0]; return b ? b[2] : null; }
+    function dibujar() {
+      var n = Math.max(codigos.length, nombres.length, stock.length);
+      var h = '<table class="tabla-lab"><tr><th>i</th><th>codigos[i]</th><th>nombres[i]</th><th class="num">stock[i]</th></tr>';
+      for (var i = 0; i < n; i++) {
+        var malo = codigos[i] !== undefined && stock[i] !== undefined && real(codigos[i]) !== stock[i];
+        h += '<tr' + (malo ? ' class="marcada"' : '') + '><td>' + i + '</td><td>' + (codigos[i] || '—') + '</td><td>' + (nombres[i] || '—') + '</td><td class="num">' + (stock[i] === undefined ? '—' : stock[i]) + (malo ? ' ⚠' : '') + '</td></tr>';
+      }
+      document.querySelector('[data-lab-paralelas]').innerHTML = h + '</table>';
+      var o = '<table class="tabla-lab"><tr><th>codigo</th><th>nombre</th><th class="num">stock</th></tr>';
+      objetos.forEach(function (p) { o += '<tr><td>' + p.codigo + '</td><td>' + p.nombre + '</td><td class="num">' + p.stock + '</td></tr>'; });
+      document.querySelector('[data-lab-objetos]').innerHTML = o + '</table>';
+    }
+    document.querySelector('[data-lab-eliminar]').addEventListener('click', function () {
+      var i = parseInt(document.getElementById('pos').value, 10);
+      if (isNaN(i) || i < 0 || i >= objetos.length) {
+        document.querySelector('[data-lab-estado]').innerHTML = '<div class="estado error"><span class="icono">⛔</span><div><strong>ArrayIndexOutOfBoundsException</strong>La posición no existe.</div></div>';
+        return;
+      }
+      var marcados = Array.prototype.map.call(document.querySelectorAll('input[name="arr"]:checked'), function (x) { return x.value; });
+      if (marcados.indexOf('codigos') >= 0) codigos.splice(i, 1);
+      if (marcados.indexOf('nombres') >= 0) nombres.splice(i, 1);
+      if (marcados.indexOf('stock') >= 0) stock.splice(i, 1);
+      objetos.splice(i, 1);
+      dibujar();
+      var desal = marcados.length < 3;
+      document.querySelector('[data-lab-estado]').innerHTML = desal
+        ? '<div class="estado aviso"><span class="icono">⚠</span><div><strong>El programa "funciona", pero miente</strong>Las filas marcadas tienen el stock de otro producto. Ningún error lo avisa.</div></div>'
+        : '<div class="estado ok"><span class="icono">✅</span><div><strong>Alineadas… esta vez</strong>Tuviste que acordarte de 3 arreglos. Con objetos basta <code>lista.remove(i)</code>.</div></div>';
+    });
+    document.querySelector('[data-lab-reiniciar]').addEventListener('click', reiniciar);
+    reiniciar();
+
+  })();
+  </script>
+</body>
+</html>

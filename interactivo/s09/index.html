@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S9 · JDBC y CRUD persistente · POO MiMarket</title>
+  <meta name="description" content="Persistencia con JDBC, H2 y HikariCP: script DDL idempotente, PreparedStatement, ResultSet, Template Method con SQL y prevención de inyección SQL.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Sesión 9 · <span data-dato="fecha"></span></span>
+      <h1>JDBC y CRUD persistente</h1>
+      <p>Hasta ahora, al cerrar la aplicación se perdía todo. Hoy los productos viven en una base de datos <strong>H2</strong>. Sigue un <code>findAll()</code> desde el controlador hasta la tabla SQL y, en el laboratorio, compara SQL concatenado con <code>PreparedStatement</code>.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Un findAll() hasta la base de datos</h2>
+      <p class="bajada">La pantalla no cambió: solo cambió la capa de acceso a datos. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Capas con persistencia JDBC</title>
+          <desc id="svg-desc">Controlador, servicio, repositorio JDBC, pool HikariCP y base de datos H2.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: inyección SQL</h2>
+      <p class="bajada">Escribe lo que un usuario pondría en el buscador. Compara el SQL que llega a la base de datos con concatenación y con <code>PreparedStatement</code>.</p>
+      <div class="tarjeta">
+        <div class="campo"><label for="txt">Buscar producto</label><input id="txt" type="text" value="leche"></div>
+        <div class="lab-acciones">
+          <button class="boton" type="button" data-ej="leche">leche</button>
+          <button class="boton" type="button" data-ej="x' OR '1'='1">x' OR '1'='1</button>
+          <button class="boton" type="button" data-ej="'; DROP TABLE producto; --">'; DROP TABLE producto; --</button>
+        </div>
+        <div class="rejilla-2">
+          <div>
+            <h3>❌ Concatenando</h3>
+            <pre class="lab-salida" data-concat></pre>
+            <div data-r1></div>
+          </div>
+          <div>
+            <h3>✅ PreparedStatement</h3>
+            <pre class="lab-salida" data-prep></pre>
+            <div data-r2></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 9;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "ctrl",
+      "x": 106,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Controller",
+      "sub": "JavaFX"
+    },
+    {
+      "id": "serv",
+      "x": 278,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Service",
+      "sub": "reglas"
+    },
+    {
+      "id": "repo",
+      "x": 450,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Repository",
+      "sub": "JDBC + mapRow"
+    },
+    {
+      "id": "pool",
+      "x": 622,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "HikariCP",
+      "sub": "DatabaseConfig"
+    },
+    {
+      "id": "db",
+      "x": 794,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "H2",
+      "sub": "sysventas.mv.db"
+    }
+  ],
+  "flechas": [
+    [
+      "ctrl",
+      "serv",
+      "ida"
+    ],
+    [
+      "serv",
+      "repo",
+      "ida"
+    ],
+    [
+      "repo",
+      "pool",
+      "ida"
+    ],
+    [
+      "pool",
+      "db",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Del objeto a la tabla",
+    "activos": [
+      "repo",
+      "db"
+    ],
+    "html": "<p>Clase <code>Producto<\/code> → tabla <code>producto<\/code>; atributo <code>idProducto<\/code> → columna <code>id_producto<\/code> (PK); referencia a <code>Categoria<\/code> → <code>id_categoria<\/code> (FK); <code>enum<\/code> → texto.<\/p>"
+  },
+  {
+    "titulo": "Script idempotente",
+    "activos": [
+      "db"
+    ],
+    "html": "<pre><code>CREATE TABLE IF NOT EXISTS categoria (...);\nMERGE INTO categoria (nombre) KEY (nombre)\n  VALUES (&#x27;Abarrotes&#x27;), (&#x27;Bebidas&#x27;), (&#x27;Lácteos&#x27;), (&#x27;Limpieza&#x27;);<\/code><\/pre><p>Se ejecuta en cada arranque sin duplicar datos.<\/p>"
+  },
+  {
+    "titulo": "El pool presta conexiones",
+    "activos": [
+      "pool",
+      "db"
+    ],
+    "html": "<p>Abrir una conexión es caro. <strong>HikariCP<\/strong> mantiene varias abiertas y las presta. La URL y credenciales se leen de <code>application.properties<\/code>.<\/p><div class=\"archivo\">application.properties<\/div><pre><code>db.url=jdbc:h2:file:./data/sysventas\ndb.username=sa\ndb.password=\ndb.ddl.auto=true\ndb.ddl.script=schema_sv.sql<\/code><\/pre>"
+  },
+  {
+    "titulo": "JDBC en cuatro piezas",
+    "activos": [
+      "repo",
+      "pool",
+      "db"
+    ],
+    "html": "<pre><code>try (Connection conn = dataSource.getConnection();\n     PreparedStatement ps = conn.prepareStatement(&quot;SELECT * FROM producto WHERE nombre LIKE ?&quot;)) {\n    ps.setString(1, &quot;%leche%&quot;);\n    try (ResultSet rs = ps.executeQuery()) {\n        while (rs.next()) lista.add(mapRow(rs));\n    }\n}<\/code><\/pre><p><em>try-with-resources<\/em> cierra todo y devuelve la conexión al pool.<\/p>"
+  },
+  {
+    "titulo": "Template Method, versión SQL",
+    "activos": [
+      "repo"
+    ],
+    "html": "<p><code>AbstractJpaRepository<\/code> ahora arma el SQL genérico; cada repositorio solo define tabla, columnas y <code>mapRow(ResultSet)<\/code>.<\/p>"
+  },
+  {
+    "titulo": "El servicio y el controlador no cambian",
+    "activos": [
+      "ctrl",
+      "serv",
+      "repo"
+    ],
+    "html": "<p>Gracias a las capas e interfaces, cambiar de memoria a JDBC solo tocó los repositorios. Ese es el valor de la arquitectura de S8.<\/p>"
+  },
+  {
+    "titulo": "Prueba de persistencia",
+    "activos": [
+      "ctrl",
+      "serv",
+      "repo",
+      "pool",
+      "db"
+    ],
+    "html": "<p>Registra <em>Yogurt Gloria 1 L<\/em>, <strong>cierra y vuelve a abrir<\/strong>: sigue ahí. ✅<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Por qué <code>PreparedStatement<\/code> evita la inyección SQL?",
+    "opciones": [
+      "Cifra los datos",
+      "Envía el SQL y los datos por separado: el dato nunca se interpreta como SQL",
+      "Bloquea las comillas"
+    ],
+    "correcta": 1,
+    "explicacion": "Los parámetros ? se vinculan como valores, no como texto de la sentencia."
+  },
+  {
+    "texto": "¿Para qué sirve un pool de conexiones como HikariCP?",
+    "opciones": [
+      "Para cifrar la BD",
+      "Para reutilizar conexiones abiertas porque crearlas es costoso",
+      "Para hacer backups"
+    ],
+    "correcta": 1,
+    "explicacion": "El pool presta y recupera conexiones."
+  },
+  {
+    "texto": "¿Qué hace <em>try-with-resources<\/em> con <code>Connection<\/code>, <code>PreparedStatement<\/code> y <code>ResultSet<\/code>?",
+    "opciones": [
+      "Nada",
+      "Los cierra automáticamente al salir del bloque",
+      "Los guarda en caché"
+    ],
+    "correcta": 1,
+    "explicacion": "Evita fugas de conexiones aunque haya excepciones."
+  },
+  {
+    "texto": "¿Por qué el script usa <code>MERGE ... KEY (nombre)<\/code> para las semillas?",
+    "opciones": [
+      "Es más rápido que INSERT",
+      "Para que sea idempotente y no duplique al reiniciar",
+      "Porque H2 no tiene INSERT"
+    ],
+    "correcta": 1,
+    "explicacion": "El script se ejecuta en cada arranque."
+  },
+  {
+    "texto": "Al pasar de memoria a JDBC, ¿qué capas tuviste que reescribir?",
+    "opciones": [
+      "Todas",
+      "Solo los repositorios (y la configuración)",
+      "Solo los controladores"
+    ],
+    "correcta": 1,
+    "explicacion": "Las capas e interfaces aislaron el cambio."
+  },
+  {
+    "texto": "En el mapeo objeto-relacional, la referencia <code>Producto.idCategoria<\/code> se convierte en…",
+    "opciones": [
+      "Una tabla nueva",
+      "Una columna FK <code>id_categoria<\/code>",
+      "Un índice"
+    ],
+    "correcta": 1,
+    "explicacion": "La asociación se representa con una llave foránea."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var PRODUCTOS = ['Leche Gloria 1 L', 'Arroz Costeño 1 kg', 'Coca-Cola 500 ml'];
+    var inp = document.getElementById('txt');
+    function caja(tipo, titulo, texto) { return '<div class="estado ' + tipo + '"><div><strong>' + titulo + '</strong>' + texto + '</div></div>'; }
+    function actualizar() {
+      var t = inp.value;
+      document.querySelector('[data-concat]').textContent = 'String sql = "SELECT * FROM producto WHERE nombre LIKE \'%" + texto + "%\'";\n\n→ SELECT * FROM producto WHERE nombre LIKE \'%' + t + '%\'';
+      document.querySelector('[data-prep]').textContent = 'ps = conn.prepareStatement("SELECT * FROM producto WHERE nombre LIKE ?");\nps.setString(1, "%" + texto + "%");\n\n→ parámetro 1 = "%' + t + '%"  (siempre es un dato)';
+      var buenos = PRODUCTOS.filter(function (p) { return p.toLowerCase().indexOf(t.toLowerCase()) >= 0; });
+      var r2 = caja('ok', buenos.length + ' fila(s)', buenos.join(', ') || 'Ningún producto contiene ese texto literal.');
+      var r1;
+      if (/drop\s+table/i.test(t)) r1 = caja('error', '💥 Tabla producto eliminada', 'El texto cerró la comilla y ejecutó otra sentencia.');
+      else if (/'\s*or\s*'?1'?\s*=\s*'?1/i.test(t)) r1 = caja('error', PRODUCTOS.length + ' fila(s): ¡todas!', 'La condición OR \'1\'=\'1\' siempre es verdadera.');
+      else if (t.indexOf("'") >= 0) r1 = caja('error', 'SQLSyntaxErrorException', 'Una comilla suelta rompe la sentencia.');
+      else r1 = caja('ok', buenos.length + ' fila(s)', buenos.join(', ') || '—');
+      document.querySelector('[data-r1]').innerHTML = r1;
+      document.querySelector('[data-r2]').innerHTML = r2;
+    }
+    inp.addEventListener('input', actualizar);
+    document.querySelectorAll('[data-ej]').forEach(function (b) { b.addEventListener('click', function () { inp.value = b.getAttribute('data-ej'); actualizar(); }); });
+    actualizar();
+
+  })();
+  </script>
+</body>
+</html>

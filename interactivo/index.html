@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POO · MiMarket · Explicaciones interactivas</title>
+  <meta name="description" content="Mapa de las 16 sesiones de Programación Orientada a Objetos con tu progreso en las explicaciones interactivas.">
+  <link rel="stylesheet" href="assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="sitio" href="#">📘 Guías</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta" data-dato="semestre"></span>
+      <h1>Programación Orientada a Objetos</h1>
+      <p>En 16 sesiones construyes <strong>SysVentas</strong>, el sistema de ventas del minimarket <em>MiMarket</em>: primero un modelo de objetos en consola, luego una aplicación JavaFX por capas con base de datos y, al final, un sistema con login, comprobantes en PDF, reportes e instalador. Cada sesión tiene aquí un <strong>recorrido</strong> paso a paso, un <strong>laboratorio</strong> para experimentar y un <strong>mini-quiz</strong>.</p>
+      <div class="tarjeta" style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center">
+        <div>
+          <div class="estado-semana">Tu progreso en este navegador</div>
+          <div style="font-size:1.8rem;font-weight:700" data-progreso-total>0 %</div>
+        </div>
+        <div style="flex:1 1 240px">
+          <div class="barra-progreso" style="height:10px" role="progressbar" aria-label="Progreso total" aria-valuemin="0" aria-valuemax="100" data-progreso-barra><span></span></div>
+          <div class="estado-semana" style="margin-top:.4rem">70 % por recorrer los pasos y 30 % por el quiz de cada sesión.</div>
+        </div>
+        <button class="boton chico" type="button" data-accion="reiniciar">Borrar mi progreso</button>
+      </div>
+    </div>
+    <div data-unidades></div>
+  </main>
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · El progreso se guarda solo en tu navegador (localStorage).
+    </div>
+  </footer>
+  <script src="assets/calendario.js"></script>
+  <script src="assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var C = window.CURSO;
+    var el = Curso.el, nn = Curso.nn;
+    document.querySelector('[data-dato="semestre"]').textContent = 'Semestre ' + C.semestre + ' · UPeU · EP Ingeniería de Sistemas';
+    document.querySelector('[data-enlace="sitio"]').href = C.urlPages;
+    function dibujar() {
+      var cont = document.querySelector('[data-unidades]');
+      cont.innerHTML = '';
+      var suma = 0;
+      C.unidades.forEach(function (u) {
+        var lista = el('ul', { class: 'semanas' });
+        C.sesiones.filter(function (s) { return s.unidad === u.numero; }).forEach(function (s) {
+          var pct = Curso.progreso.porcentaje(s.numero);
+          suma += pct;
+          var p = Curso.progreso.de(s.numero);
+          var detalle = p.pasosVistos.length + '/' + (p.totalPasos || '–') + ' pasos · quiz ' + (p.quiz ? p.quiz.correctas + '/' + p.quiz.total : 'pendiente');
+          var barra = el('div', { class: 'barra-progreso', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + pct + '%' })]);
+          var hijos = [
+            el('span', { class: 'num', texto: 'Sesión ' + s.numero + (s.evaluacion ? ' · evaluación' : '') }),
+            el('span', { class: 'tema', texto: s.tema }),
+            el('span', { class: 'fecha', texto: s.fecha }),
+            el('span', { class: 'estado-semana', texto: detalle }),
+            barra
+          ];
+          lista.appendChild(el('li', {}, [el('a', {
+            class: 'semana' + (s.evaluacion ? ' eval' : ''), href: 's' + nn(s.numero) + '/index.html',
+            'aria-label': 'Sesión ' + s.numero + ': ' + s.tema + ', ' + pct + ' % completado'
+          }, hijos)]));
+        });
+        cont.appendChild(el('section', { class: 'unidad', 'aria-labelledby': 'u' + u.numero }, [
+          el('h2', { id: 'u' + u.numero, texto: 'Unidad ' + u.numero + ' · ' + u.nombre }),
+          lista
+        ]));
+      });
+      var total = Math.round(suma / C.sesiones.length);
+      document.querySelector('[data-progreso-total]').textContent = total + ' %';
+      var b = document.querySelector('[data-progreso-barra]');
+      b.setAttribute('aria-valuenow', total);
+      b.firstElementChild.style.width = total + '%';
+    }
+    document.querySelector('[data-accion="reiniciar"]').addEventListener('click', function () {
+      C.sesiones.forEach(function (s) { Curso.progreso.borrar(s.numero); });
+      dibujar();
+    });
+    dibujar();
+  })();
+  </script>
+</body>
+</html>

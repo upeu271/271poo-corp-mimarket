@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S10 · Validación, objetos relacionados y búsqueda · POO MiMarket</title>
+  <meta name="description" content="Validación declarativa con Jakarta Bean Validation, reglas de asociación e integridad, filtro en vivo con FilteredList y autocompletado (Decorator).">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Sesión 10 · <span data-dato="fecha"></span></span>
+      <h1>Validación, objetos relacionados y búsqueda</h1>
+      <p>Un formulario serio no acepta un precio negativo, no deja un producto sin categoría y encuentra lo que buscas mientras escribes. Recorre el camino de una validación y, en el laboratorio, llena el formulario e intenta engañarlo.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del formulario a la base de datos, con filtros en el camino</h2>
+      <p class="bajada">Cada control detiene los datos inválidos antes de que lleguen a la capa siguiente. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Validación por capas</title>
+          <desc id="svg-desc">Formulario, Validator con anotaciones, servicio con reglas de asociación, base de datos con llaves foráneas; FilteredList para búsqueda.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: formulario con validación y filtro</h2>
+      <p class="bajada">Las reglas y mensajes son los de la clase <code>Producto</code> de la guía. Abajo, filtra la tabla mientras escribes.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" onsubmit="return false">
+          <div class="campo"><label for="nom">Nombre</label><input id="nom" type="text" value=""></div>
+          <div class="fila">
+            <div class="campo"><label for="pu">P. Unit.</label><input id="pu" type="number" step="0.1" value="-2"></div>
+            <div class="campo"><label for="st">Stock</label><input id="st" type="number" value="10"></div>
+          </div>
+          <div class="campo"><label for="cat">Categoría</label>
+            <select id="cat"><option value="">— Seleccione —</option><option>Abarrotes</option><option>Bebidas</option><option>Lácteos</option><option>Limpieza</option></select></div>
+          <div class="lab-acciones"><button class="boton primario" type="button" data-validar>validator.validate(producto)</button></div>
+          <div data-errores aria-live="polite"></div>
+        </form>
+        <div class="tarjeta">
+          <div class="campo"><label for="filtro">🔍 Filtrar por nombre o categoría (FilteredList)</label><input id="filtro" type="text" placeholder="Ej.: gloria"></div>
+          <div data-tabla></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 10;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 250,
+  "nodos": [
+    {
+      "id": "form",
+      "x": 110,
+      "y": 70,
+      "w": 160,
+      "h": 54,
+      "texto": "Formulario",
+      "sub": "TextField + ComboBox"
+    },
+    {
+      "id": "val",
+      "x": 330,
+      "y": 70,
+      "w": 180,
+      "h": 54,
+      "texto": "Validator",
+      "sub": "@NotBlank @Positive…"
+    },
+    {
+      "id": "serv",
+      "x": 560,
+      "y": 70,
+      "w": 170,
+      "h": 54,
+      "texto": "Service",
+      "sub": "reglas de asociación"
+    },
+    {
+      "id": "db",
+      "x": 780,
+      "y": 70,
+      "w": 150,
+      "h": 54,
+      "texto": "H2",
+      "sub": "FK + UNIQUE"
+    },
+    {
+      "id": "filtro",
+      "x": 330,
+      "y": 190,
+      "w": 180,
+      "h": 54,
+      "texto": "FilteredList",
+      "sub": "búsqueda en vivo"
+    },
+    {
+      "id": "auto",
+      "x": 110,
+      "y": 190,
+      "w": 180,
+      "h": 54,
+      "texto": "ComboBoxAutoComplete",
+      "sub": "Decorator"
+    }
+  ],
+  "flechas": [
+    [
+      "form",
+      "val",
+      "ida"
+    ],
+    [
+      "val",
+      "serv",
+      "ida"
+    ],
+    [
+      "serv",
+      "db",
+      "ida"
+    ],
+    [
+      "form",
+      "filtro",
+      "ida"
+    ],
+    [
+      "form",
+      "auto",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Validación declarativa",
+    "activos": [
+      "val"
+    ],
+    "html": "<pre><code>@NotBlank(message = &quot;El nombre del producto es obligatorio&quot;)\nprivate String nombre;\n\n@NotNull(message = &quot;El precio del producto es obligatorio&quot;)\n@Positive(message = &quot;El precio del producto debe ser positivo&quot;)\nprivate Double pu;\n\n@NotNull(message = &quot;La categoria del producto es obligatoria&quot;)\nprivate Categoria idCategoria;<\/code><\/pre><p>Las reglas viven <strong>en el modelo<\/strong>, una sola vez, y las aplica Hibernate Validator.<\/p>"
+  },
+  {
+    "titulo": "El controlador pregunta al Validator",
+    "activos": [
+      "form",
+      "val"
+    ],
+    "html": "<pre><code>Set&lt;ConstraintViolation&lt;Producto&gt;&gt; errores = validator.validate(producto);\nif (!errores.isEmpty()) {\n    // pinta el campo en rojo y muestra el mensaje junto al control\n    return;\n}<\/code><\/pre>"
+  },
+  {
+    "titulo": "Objetos relacionados en los combos",
+    "activos": [
+      "form"
+    ],
+    "html": "<p>El <code>ComboBox<\/code> guarda <strong>objetos<\/strong> (<code>ComboBoxOption<\/code> con id y texto), no textos sueltos. Así nunca escribes un id a mano.<\/p>"
+  },
+  {
+    "titulo": "Reglas de asociación e integridad",
+    "activos": [
+      "serv",
+      "db"
+    ],
+    "html": "<p>Un producto <strong>debe<\/strong> tener categoría, marca y unidad (<code>@NotNull<\/code>). En la base de datos, las FK impiden borrar una categoría con productos o un producto que figura en una venta. El controlador pide confirmación y traduce el error técnico: <em>\"No se puede eliminar: el producto tiene movimientos\"<\/em>.<\/p>"
+  },
+  {
+    "titulo": "FilteredList: buscar sin volver a consultar",
+    "activos": [
+      "form",
+      "filtro"
+    ],
+    "html": "<pre><code>FilteredList&lt;Producto&gt; filtrados = new FilteredList&lt;&gt;(lista, p -&gt; true);\ntxtFiltro.textProperty().addListener((obs, viejo, nuevo) -&gt;\n    filtrados.setPredicate(p -&gt; nuevo.isBlank()\n        || p.getNombre().toLowerCase().contains(nuevo.toLowerCase())));<\/code><\/pre>"
+  },
+  {
+    "titulo": "Autocompletado con Decorator",
+    "activos": [
+      "form",
+      "auto"
+    ],
+    "html": "<p><code>ComboBoxAutoComplete<\/code> <strong>envuelve<\/strong> un ComboBox existente y le añade comportamiento (filtrar mientras escribes) sin heredar de él. Eso es el patrón <strong>Decorator<\/strong>.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Dónde se declaran las reglas de validación con Bean Validation?",
+    "opciones": [
+      "En el FXML",
+      "Como anotaciones en el modelo",
+      "En el script SQL"
+    ],
+    "correcta": 1,
+    "explicacion": "Se declaran una vez en la entidad y se reutilizan en cualquier formulario."
+  },
+  {
+    "texto": "Diferencia entre <code>@NotNull<\/code> y <code>@NotBlank<\/code> para un String:",
+    "opciones": [
+      "Ninguna",
+      "<code>@NotBlank<\/code> además rechaza \"\" y \"   \"",
+      "<code>@NotNull<\/code> rechaza espacios"
+    ],
+    "correcta": 1,
+    "explicacion": "@NotBlank exige al menos un carácter que no sea espacio."
+  },
+  {
+    "texto": "¿Qué ventaja tiene <code>FilteredList<\/code> para buscar?",
+    "opciones": [
+      "Consulta la BD en cada tecla",
+      "Filtra en memoria la lista ya cargada, sin nuevas consultas",
+      "Ordena alfabéticamente"
+    ],
+    "correcta": 1,
+    "explicacion": "Solo cambia el predicado; la TableView se actualiza sola."
+  },
+  {
+    "texto": "¿Por qué el ComboBox de categoría guarda objetos y no texto?",
+    "opciones": [
+      "Para que se vea mejor",
+      "Para asociar el producto con la categoría real (su id) sin escribirlo a mano",
+      "Porque JavaFX no admite texto"
+    ],
+    "correcta": 1,
+    "explicacion": "La relación se resuelve con el objeto seleccionado."
+  },
+  {
+    "texto": "<code>ComboBoxAutoComplete<\/code> añade comportamiento a un ComboBox sin heredar de él. Ese patrón es…",
+    "opciones": [
+      "Decorator",
+      "Singleton",
+      "Factory"
+    ],
+    "correcta": 0,
+    "explicacion": "Decorator envuelve un objeto para extender su comportamiento."
+  },
+  {
+    "texto": "Intentas eliminar la categoría \"Lácteos\", que tiene productos. ¿Qué la protege?",
+    "opciones": [
+      "La llave foránea (FK) en la BD",
+      "El CSS",
+      "El record"
+    ],
+    "correcta": 0,
+    "explicacion": "La integridad referencial impide dejar productos huérfanos; el servicio traduce el error a un mensaje claro."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var lista = [['Leche Gloria 1 L', 'Lácteos'], ['Arroz Costeño 1 kg', 'Abarrotes'], ['Coca-Cola 500 ml', 'Bebidas'], ['Yogurt Gloria 1 L', 'Lácteos']];
+    function v(id) { return document.getElementById(id).value; }
+    function tabla() {
+      var f = v('filtro').trim().toLowerCase();
+      var vis = lista.filter(function (p) { return !f || (p[0] + ' ' + p[1]).toLowerCase().indexOf(f) >= 0; });
+      var h = '<table class="tabla-lab"><tr><th>Nombre</th><th>Categoría</th></tr>';
+      vis.forEach(function (p) { h += '<tr><td>' + Curso.escapar(p[0]) + '</td><td>' + p[1] + '</td></tr>'; });
+      document.querySelector('[data-tabla]').innerHTML = h + '</table><p class="estado-semana">' + vis.length + ' de ' + lista.length + ' (sin consultar la BD)</p>';
+    }
+    document.getElementById('filtro').addEventListener('input', tabla);
+    document.querySelector('[data-validar]').addEventListener('click', function () {
+      var e = [];
+      if (!v('nom').trim()) e.push(['nombre', 'El nombre del producto es obligatorio']);
+      var pu = v('pu');
+      if (pu === '') e.push(['pu', 'El precio del producto es obligatorio']);
+      else if (parseFloat(pu) <= 0) e.push(['pu', 'El precio del producto debe ser positivo']);
+      var st = v('st');
+      if (st === '') e.push(['stock', 'El stock del producto es obligatorio']);
+      else if (parseFloat(st) < 0) e.push(['stock', 'El stock del producto debe ser positivo']);
+      if (!v('cat')) e.push(['idCategoria', 'La categoria del producto es obligatoria']);
+      var box = document.querySelector('[data-errores]');
+      if (e.length) {
+        box.innerHTML = '<div class="estado error"><span class="icono">✖</span><div><strong>' + e.length + ' violación(es)</strong>' + e.map(function (x) { return '<span class="chip error">' + x[0] + '</span> ' + x[1]; }).join('<br>') + '</div></div>';
+      } else {
+        lista.push([v('nom').trim(), v('cat')]);
+        box.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>Sin violaciones</strong>El controlador llama a ps.save(producto).</div></div>';
+        tabla();
+      }
+    });
+    tabla();
+
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S5 · Genéricos, colecciones y CRUD en memoria · POO MiMarket</title>
+  <meta name="description" content="Repositorio y servicio genéricos en memoria, colecciones, Optional, lambdas, Streams y excepciones propias en el menú de consola.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Sesión 5 · <span data-dato="fecha"></span></span>
+      <h1>Genéricos, colecciones y CRUD en memoria</h1>
+      <p>Un solo <code>ICrudGenericoRepository&lt;T, ID&gt;</code> sirve para productos, categorías, marcas y unidades. Sigue una opción del menú por las capas y, en el laboratorio, opera un repositorio en memoria como lo hace la consola.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Una opción del menú, capa por capa</h2>
+      <p class="bajada">La consola habla con el servicio; el servicio con el repositorio; el repositorio con una colección. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Capas en consola</title>
+          <desc id="svg-desc">App (menú), servicio genérico, repositorio genérico (Template Method) y la colección en memoria.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: opera el repositorio en memoria</h2>
+      <p class="bajada">Los datos semilla son los de la guía. Prueba registrar, buscar un id que no existe y vender más de lo que hay.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" onsubmit="return false">
+          <div class="fila">
+            <div class="campo"><label for="nom">Nombre</label><input id="nom" type="text" value="Yogurt Gloria 1 L"></div>
+            <div class="campo"><label for="pu">Precio</label><input id="pu" type="number" step="0.1" value="6.90"></div>
+            <div class="campo"><label for="st">Stock</label><input id="st" type="number" value="12"></div>
+          </div>
+          <div class="lab-acciones"><button class="boton primario" type="button" data-op="save">service.save(p)</button></div>
+          <div class="fila">
+            <div class="campo"><label for="id">Id</label><input id="id" type="number" value="1"></div>
+            <div class="campo"><label for="cant">Cantidad a vender</label><input id="cant" type="number" value="2"></div>
+          </div>
+          <div class="lab-acciones">
+            <button class="boton" type="button" data-op="find">findById(id)</button>
+            <button class="boton" type="button" data-op="del">deleteById(id)</button>
+            <button class="boton" type="button" data-op="vender">vender(id, cant)</button>
+            <button class="boton" type="button" data-op="bajo">stock &lt; 10</button>
+          </div>
+        </form>
+        <div class="tarjeta">
+          <h3>List&lt;Producto&gt; en memoria</h3>
+          <div data-tabla></div>
+          <pre class="lab-salida" data-salida></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 5;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "app",
+      "x": 128,
+      "y": 70,
+      "w": 190,
+      "h": 56,
+      "texto": "App",
+      "sub": "menú de consola"
+    },
+    {
+      "id": "serv",
+      "x": 342,
+      "y": 70,
+      "w": 190,
+      "h": 56,
+      "texto": "ProductoServiceImp",
+      "sub": "CrudGenericoServiceImp"
+    },
+    {
+      "id": "repo",
+      "x": 558,
+      "y": 70,
+      "w": 190,
+      "h": 56,
+      "texto": "ProductoRepository",
+      "sub": "AbstractJpaRepository"
+    },
+    {
+      "id": "col",
+      "x": 772,
+      "y": 70,
+      "w": 190,
+      "h": 56,
+      "texto": "List<T>",
+      "sub": "datos en memoria"
+    }
+  ],
+  "flechas": [
+    [
+      "app",
+      "serv",
+      "ida"
+    ],
+    [
+      "serv",
+      "repo",
+      "ida"
+    ],
+    [
+      "repo",
+      "col",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Genéricos: un contrato para todas las entidades",
+    "activos": [
+      "repo"
+    ],
+    "html": "<pre><code>public interface ICrudGenericoRepository&lt;T, ID&gt; {\n    T save(T entity);\n    T update(T entity);\n    Optional&lt;T&gt; findById(ID id);\n    List&lt;T&gt; findAll();\n    void deleteById(ID id);\n    boolean existsById(ID id);\n}<\/code><\/pre><p><code>T<\/code> y <code>ID<\/code> son <strong>parámetros de tipo<\/strong>: el compilador verifica que no mezcles productos con categorías.<\/p>"
+  },
+  {
+    "titulo": "Template Method: la plantilla hace el trabajo común",
+    "activos": [
+      "repo",
+      "col"
+    ],
+    "html": "<p><code>AbstractJpaRepository<\/code> implementa el CRUD una sola vez sobre una lista; las subclases solo dicen <em>cómo leer y asignar el id<\/em> (métodos abstractos).<\/p>"
+  },
+  {
+    "titulo": "El servicio desempaqueta Optional",
+    "activos": [
+      "serv",
+      "repo"
+    ],
+    "html": "<pre><code>public T findById(ID id) {\n    return repo.findById(id)\n        .orElseThrow(() -&gt; new ModelNotFoundException(&quot;El Id no existe:&quot; + id));\n}<\/code><\/pre><p>El menú no ve <code>Optional<\/code>: recibe el objeto o una excepción con un mensaje claro.<\/p>"
+  },
+  {
+    "titulo": "El menú solo conversa con servicios",
+    "activos": [
+      "app",
+      "serv"
+    ],
+    "html": "<pre><code>switch (opcion) {\n    case 1 -&gt; listar(productoService.findAll());\n    case 2 -&gt; registrar();\n    case 3 -&gt; actualizar();\n    case 4 -&gt; eliminar();\n    ...\n}<\/code><\/pre>"
+  },
+  {
+    "titulo": "Lambdas y Streams para reportes",
+    "activos": [
+      "app",
+      "serv",
+      "repo",
+      "col"
+    ],
+    "html": "<pre><code>productos.stream()\n    .filter(p -&gt; p.getStock() &lt; 10)\n    .sorted(Comparator.comparing(Producto::getNombre))\n    .forEach(p -&gt; System.out.println(&quot;  - &quot; + p.getNombre()));<\/code><\/pre>"
+  },
+  {
+    "titulo": "Excepciones: checked y unchecked",
+    "activos": [
+      "app"
+    ],
+    "html": "<p><code>ModelNotFoundException<\/code> es <em>unchecked<\/em> (RuntimeException). <code>StockInsuficienteException<\/code> es <em>checked<\/em>: el compilador obliga a capturarla.<\/p><pre><code>catch (ModelNotFoundException e) { System.out.println(&quot;⚠ &quot; + e.getMessage()); }\ncatch (StockInsuficienteException e) { System.out.println(&quot;⛔ &quot; + e.getMessage()); }<\/code><\/pre>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Qué ventaja da <code>ICrudGenericoRepository&lt;T, ID&gt;<\/code>?",
+    "opciones": [
+      "Ejecuta más rápido",
+      "Un solo contrato reutilizable con verificación de tipos",
+      "Guarda en disco"
+    ],
+    "correcta": 1,
+    "explicacion": "Los genéricos evitan duplicar el CRUD y los casts manuales."
+  },
+  {
+    "texto": "¿Por qué <code>findById<\/code> del repositorio devuelve <code>Optional&lt;T&gt;<\/code>?",
+    "opciones": [
+      "Para expresar que puede no existir",
+      "Porque es más corto",
+      "Para lanzar NullPointerException"
+    ],
+    "correcta": 0,
+    "explicacion": "Optional obliga a decidir qué hacer si no hay valor, en lugar de devolver null."
+  },
+  {
+    "texto": "¿Qué patrón aplica <code>AbstractJpaRepository<\/code>?",
+    "opciones": [
+      "Singleton",
+      "Template Method",
+      "Observer"
+    ],
+    "correcta": 1,
+    "explicacion": "La clase abstracta define el algoritmo y las subclases completan los pasos variables."
+  },
+  {
+    "texto": "<code>StockInsuficienteException extends Exception<\/code>. Entonces es…",
+    "opciones": [
+      "Unchecked",
+      "Checked: hay que capturarla o declararla",
+      "Un Error de la JVM"
+    ],
+    "correcta": 1,
+    "explicacion": "Las que extienden Exception (y no RuntimeException) son checked."
+  },
+  {
+    "texto": "¿Qué hace <code>.filter(p -&gt; p.getStock() &lt; 10)<\/code>?",
+    "opciones": [
+      "Ordena por stock",
+      "Deja pasar solo los productos con stock menor a 10",
+      "Modifica el stock"
+    ],
+    "correcta": 1,
+    "explicacion": "filter recibe un Predicate (una lambda que devuelve boolean)."
+  },
+  {
+    "texto": "¿Qué colección usarías para buscar productos por código en tiempo constante?",
+    "opciones": [
+      "<code>ArrayList<\/code>",
+      "<code>HashMap&lt;String, Producto&gt;<\/code>",
+      "<code>LinkedList<\/code>"
+    ],
+    "correcta": 1,
+    "explicacion": "Un Map indexa por clave; una lista obliga a recorrer."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var datos = [{ id: 1, nombre: 'Leche Gloria 1 L', pu: 450, stock: 24 }, { id: 2, nombre: 'Arroz Costeño 1 kg', pu: 420, stock: 50 }];
+    var secuencia = 2;
+    var salida = document.querySelector('[data-salida]');
+    function log(t) { salida.textContent = t; }
+    function v(id) { return document.getElementById(id).value; }
+    function tabla() {
+      var h = '<table class="tabla-lab"><tr><th>id</th><th>nombre</th><th class="num">pu</th><th class="num">stock</th></tr>';
+      datos.forEach(function (p) { h += '<tr><td>' + p.id + '</td><td>' + Curso.escapar(p.nombre) + '</td><td class="num">' + (p.pu / 100).toFixed(2) + '</td><td class="num">' + p.stock + '</td></tr>'; });
+      var valor = datos.reduce(function (s, p) { return s + p.pu * p.stock; }, 0);
+      document.querySelector('[data-tabla]').innerHTML = h + '</table><p class="estado-semana">Valor del inventario: <strong>' + Curso.soles(valor) + '</strong></p>';
+    }
+    function buscar(id) {
+      var p = datos.filter(function (x) { return x.id === id; })[0];
+      if (!p) throw { tipo: 'ModelNotFoundException', msg: '⚠ El Id no existe:' + id };
+      return p;
+    }
+    document.querySelectorAll('[data-op]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = parseInt(v('id'), 10);
+        try {
+          switch (b.getAttribute('data-op')) {
+            case 'save':
+              var pu = Math.round(parseFloat(v('pu')) * 100), st = parseInt(v('st'), 10);
+              if (!v('nom').trim()) { log('Ingresa un nombre.'); return; }
+              if (isNaN(pu) || isNaN(st) || pu < 0 || st < 0) { log('Ingresa un número válido (ej. 4.50).'); return; }
+              datos.push({ id: ++secuencia, nombre: v('nom').trim(), pu: pu, stock: st });
+              log('✔ Registrado con id ' + secuencia); break;
+            case 'find':
+              var p = buscar(id); log('Producto{id=' + p.id + ', nombre=\'' + p.nombre + '\', pu=' + (p.pu / 100) + ', stock=' + p.stock + '}'); break;
+            case 'del':
+              buscar(id); datos = datos.filter(function (x) { return x.id !== id; }); log('✔ Eliminado'); break;
+            case 'vender':
+              var q = parseInt(v('cant'), 10), pr = buscar(id);
+              if (q > pr.stock) throw { tipo: 'StockInsuficienteException', msg: '⛔ Stock insuficiente de ' + pr.nombre + ': hay ' + pr.stock + '.0 y se pidió ' + q + '.0' };
+              pr.stock -= q; log('✔ Vendido: ' + q + '.0 x ' + pr.nombre + ' = ' + Curso.soles(q * pr.pu)); break;
+            case 'bajo':
+              var bajos = datos.filter(function (x) { return x.stock < 10; });
+              log('Stock bajo (< 10):\n' + (bajos.length ? bajos.map(function (x) { return '  - ' + x.nombre; }).join('\n') : '  (ninguno)')); break;
+          }
+        } catch (e) { log(e.msg + '\n(' + e.tipo + ' capturada en App; el menú sigue funcionando)'); }
+        tabla();
+      });
+    });
+    tabla();
+
+  })();
+  </script>
+</body>
+</html>

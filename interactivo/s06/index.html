@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S6 · Evaluación de la Unidad I · POO MiMarket</title>
+  <meta name="description" content="Repaso integrador de la Unidad I (S1–S5) y autoevaluación con la rúbrica del producto U1.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Sesión 6 · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad I: repaso integrador</h1>
+      <p>Repasa en un solo recorrido lo que construiste de S1 a S5, autoevalúa tu producto con la <strong>rúbrica literal del sílabo</strong> y pon a prueba lo aprendido con un quiz integrador.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De listas paralelas a un CRUD genérico</h2>
+      <p class="bajada">Un paso por sesión: qué problema resolvió cada una y qué debes poder explicar en la sustentación. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Evolución de la Unidad I</title>
+          <desc id="svg-desc">S1 listas paralelas, S2 clases, S3 modelo y relaciones, S4 herencia y polimorfismo, S5 genéricos y CRUD.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: autoevalúa tu producto U1</h2>
+      <p class="bajada">Marca el nivel que crees merecer en cada criterio. La nota se calcula igual que en la ficha del producto: suma de (peso / 100 × puntos del nivel).</p>
+      <div class="tarjeta">
+        <table class="tabla-lab" data-rubrica></table>
+        <div data-nota aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 6;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "s1",
+      "x": 106,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S1",
+      "sub": "listas paralelas"
+    },
+    {
+      "id": "s2",
+      "x": 278,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S2",
+      "sub": "clases"
+    },
+    {
+      "id": "s3",
+      "x": 450,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S3",
+      "sub": "modelo + UML"
+    },
+    {
+      "id": "s4",
+      "x": 622,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S4",
+      "sub": "herencia"
+    },
+    {
+      "id": "s5",
+      "x": 794,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S5",
+      "sub": "CRUD genérico"
+    }
+  ],
+  "flechas": [
+    [
+      "s1",
+      "s2",
+      "ida"
+    ],
+    [
+      "s2",
+      "s3",
+      "ida"
+    ],
+    [
+      "s3",
+      "s4",
+      "ida"
+    ],
+    [
+      "s4",
+      "s5",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "S1 · El problema",
+    "activos": [
+      "s1"
+    ],
+    "html": "<p>Con arreglos paralelos, eliminar en uno y olvidar otro <strong>desalinea<\/strong> los datos sin ningún error. <em>Debes poder explicar:<\/em> por qué eso motiva agrupar datos en objetos.<\/p>"
+  },
+  {
+    "titulo": "S2 · La solución: objetos encapsulados",
+    "activos": [
+      "s1",
+      "s2"
+    ],
+    "html": "<p><code>Producto<\/code> con atributos privados e <strong>invariantes<\/strong> (precio y stock ≥ 0). <em>Debes poder explicar:<\/em> stack frente a heap, <code>this<\/code>, <code>static<\/code> y por qué el setter valida.<\/p>"
+  },
+  {
+    "titulo": "S3 · El dominio completo",
+    "activos": [
+      "s2",
+      "s3"
+    ],
+    "html": "<p>Tarjetas CRC, UML, asociación, agregación y composición, <code>enum<\/code>, <code>record<\/code>, <code>equals<\/code>/<code>hashCode<\/code> y Lombok. <em>Debes poder explicar:<\/em> el tipo de cada relación de tu diagrama.<\/p>"
+  },
+  {
+    "titulo": "S4 · Jerarquías",
+    "activos": [
+      "s3",
+      "s4"
+    ],
+    "html": "<p><code>DocumentoComercial<\/code> abstracta, <code>Venta<\/code>/<code>Compra<\/code>, <code>FormaPago<\/code> sellada. <em>Debes poder explicar:<\/em> enlace dinámico y cuándo NO usar herencia.<\/p>"
+  },
+  {
+    "titulo": "S5 · CRUD por capas en memoria",
+    "activos": [
+      "s4",
+      "s5"
+    ],
+    "html": "<p>Repositorio genérico (Template Method), servicios, <code>Optional<\/code>, Streams y excepciones propias. <em>Debes poder explicar:<\/em> qué capa lanza y cuál captura cada excepción.<\/p>"
+  },
+  {
+    "titulo": "Checklist para el día de la evaluación",
+    "activos": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "html": "<ul><li>El repositorio tiene <em>commits<\/em> por sesión y el README con el diagrama UML.<\/li><li>La aplicación arranca y ejecuta el guion de prueba de S5 sin detenerse.<\/li><li>Cada integrante puede modificar en vivo una clase que escribió.<\/li><li>Tienes capturas como evidencia de cada operación del CRUD.<\/li><\/ul>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Qué principio rompe un atributo <code>public double stock<\/code>?",
+    "opciones": [
+      "Polimorfismo",
+      "Encapsulamiento",
+      "Herencia"
+    ],
+    "correcta": 1,
+    "explicacion": "Cualquiera podría asignar un stock negativo sin pasar por la validación."
+  },
+  {
+    "texto": "¿Qué relación hay entre <code>Venta<\/code> y <code>VentaDetalle<\/code>?",
+    "opciones": [
+      "Asociación",
+      "Composición",
+      "Herencia"
+    ],
+    "correcta": 1,
+    "explicacion": "El detalle no existe sin la venta."
+  },
+  {
+    "texto": "<code>List&lt;DocumentoComercial&gt; docs<\/code> contiene ventas y compras; <code>docs.forEach(d -&gt; d.calcularTotal())<\/code> demuestra…",
+    "opciones": [
+      "Sobrecarga",
+      "Polimorfismo",
+      "Encapsulamiento"
+    ],
+    "correcta": 1,
+    "explicacion": "Un mismo mensaje y distintos comportamientos según el objeto real."
+  },
+  {
+    "texto": "¿Qué devuelve el servicio cuando el id no existe?",
+    "opciones": [
+      "<code>null<\/code>",
+      "Lanza <code>ModelNotFoundException<\/code>",
+      "Un producto vacío"
+    ],
+    "correcta": 1,
+    "explicacion": "El servicio convierte el Optional vacío en una excepción con un mensaje claro."
+  },
+  {
+    "texto": "¿Qué ventaja tiene un <code>record<\/code> para <code>ProductoResumen<\/code>?",
+    "opciones": [
+      "Es mutable",
+      "Es inmutable y genera equals/hashCode/toString",
+      "Permite herencia"
+    ],
+    "correcta": 1,
+    "explicacion": "Ideal para datos de solo lectura como un resumen de reporte."
+  },
+  {
+    "texto": "¿Por qué se lee la consola siempre con <code>nextLine()<\/code>?",
+    "opciones": [
+      "Es más rápido",
+      "Evita el salto de línea pendiente que dejan <code>nextInt()<\/code>/<code>nextDouble()<\/code>",
+      "Lo exige Maven"
+    ],
+    "correcta": 1,
+    "explicacion": "Mezclar nextInt y nextLine deja un \\n en el búfer y el menú \"salta\" una lectura."
+  },
+  {
+    "texto": "¿Qué evidencia NO es verificable?",
+    "opciones": [
+      "Commits por sesión en GitHub",
+      "Capturas del guion de prueba",
+      "\"Lo hice en mi casa pero no lo subí\""
+    ],
+    "correcta": 2,
+    "explicacion": "El criterio 5 pide evidencias verificables del producto."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var CRIT = [["Modela las entidades del dominio mediante clases con atributos, constructores y métodos coherentes con sus responsabilidades.", 20], ["Aplica el encapsulamiento y una separación clara de responsabilidades entre las clases que componen la solución.", 15], ["Representa las relaciones entre entidades (asociación, agregación o composición) y emplea herencia, interfaces o polimorfismo cuando el diseño del dominio lo justifica.", 20], ["Implementa las operaciones principales de gestión de datos en memoria (registro, consulta, actualización y eliminación) usando estructuras de datos dinámicas y validaciones de entrada.", 20], ["Ejecuta y demuestra el funcionamiento de la aplicación desde la consola, y presenta evidencias verificables del producto.", 10], ["Sustentación (6 subaspectos)", 15]];
+    var PTS = { A: 20, B: 15, C: 10, D: 5 };
+    var t = document.querySelector('[data-rubrica]');
+    var h = '<tr><th>Criterio (sílabo)</th><th class="num">Peso</th><th>Nivel</th></tr>';
+    CRIT.forEach(function (c, i) {
+      h += '<tr><td>' + c[0] + '</td><td class="num">' + c[1] + '</td><td><select data-c="' + i + '" aria-label="Nivel del criterio ' + (i + 1) + '">'
+        + '<option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select></td></tr>';
+    });
+    t.innerHTML = h;
+    function calcular() {
+      var nota = 0, falt = 0;
+      CRIT.forEach(function (c, i) {
+        var v = t.querySelector('[data-c="' + i + '"]').value;
+        if (!v) falt++; else nota += c[1] / 100 * PTS[v];
+      });
+      var n = Math.round(nota * 100) / 100;
+      document.querySelector('[data-nota]').innerHTML = '<div class="estado ' + (falt ? 'aviso' : (n >= 13 ? 'ok' : 'error')) + '"><span class="icono">' + (falt ? '📝' : (n >= 13 ? '✅' : '⚠')) + '</span><div><strong>Nota estimada: ' + n.toFixed(2) + ' / 20</strong>'
+        + (falt ? 'Faltan ' + falt + ' criterios por autoevaluar.' : (n >= 13 ? 'Aprobatoria (mínimo 13). Prepara evidencias para sostener cada nivel.' : 'Por debajo de 13: revisa los criterios en C o D antes de la sustentación.')) + '</div></div>';
+    }
+    t.addEventListener('change', calcular);
+    calcular();
+
+  })();
+  </script>
+</body>
+</html>
