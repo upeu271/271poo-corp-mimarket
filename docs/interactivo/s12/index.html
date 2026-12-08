@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S12 · Evaluación de la Unidad II · POO MiMarket</title>
+  <meta name="description" content="Repaso integrador de la Unidad II (S7–S11) y autoevaluación con la rúbrica del producto U2.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Sesión 12 · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad II: repaso integrador</h1>
+      <p>De una ventana JavaFX a una venta transaccional. Repasa lo construido en S7–S11, autoevalúa tu producto con la <strong>rúbrica literal del sílabo</strong> y resuelve el quiz integrador.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De la consola a la aplicación de escritorio por capas</h2>
+      <p class="bajada">Un paso por sesión, con lo que debes poder explicar en la sustentación. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Evolución de la Unidad II</title>
+          <desc id="svg-desc">S7 JavaFX y MVC, S8 capas y DI, S9 JDBC, S10 validación y búsqueda, S11 venta cabecera–detalle.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: autoevalúa tu producto U2</h2>
+      <p class="bajada">Marca el nivel que crees merecer en cada criterio; la nota usa los pesos de la ficha del producto U2.</p>
+      <div class="tarjeta">
+        <table class="tabla-lab" data-rubrica></table>
+        <div data-nota aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 12;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "s7",
+      "x": 106,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S7",
+      "sub": "JavaFX + MVC"
+    },
+    {
+      "id": "s8",
+      "x": 278,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S8",
+      "sub": "capas + DI"
+    },
+    {
+      "id": "s9",
+      "x": 450,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S9",
+      "sub": "JDBC + H2"
+    },
+    {
+      "id": "s10",
+      "x": 622,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S10",
+      "sub": "validación"
+    },
+    {
+      "id": "s11",
+      "x": 794,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "S11",
+      "sub": "venta"
+    }
+  ],
+  "flechas": [
+    [
+      "s7",
+      "s8",
+      "ida"
+    ],
+    [
+      "s8",
+      "s9",
+      "ida"
+    ],
+    [
+      "s9",
+      "s10",
+      "ida"
+    ],
+    [
+      "s10",
+      "s11",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "S7 · La vista",
+    "activos": [
+      "s7"
+    ],
+    "html": "<p>FXML + controlador + <code>TableView<\/code> con <code>ObservableList<\/code>. <em>Debes poder explicar:<\/em> Stage/Scene, <code>fx:id<\/code>/<code>@FXML<\/code> y por qué <code>module-info<\/code> abre paquetes.<\/p>"
+  },
+  {
+    "titulo": "S8 · La arquitectura",
+    "activos": [
+      "s7",
+      "s8"
+    ],
+    "html": "<p>Inyección por constructor, <code>AppContext<\/code> Singleton, <code>setControllerFactory<\/code> y <code>TableViewHelper&lt;T&gt;<\/code>. <em>Debes poder explicar:<\/em> cómo se crea un controlador y quién le entrega sus servicios.<\/p>"
+  },
+  {
+    "titulo": "S9 · La persistencia",
+    "activos": [
+      "s8",
+      "s9"
+    ],
+    "html": "<p>H2 + HikariCP, script idempotente, <code>PreparedStatement<\/code>, Template Method con SQL. <em>Debes poder explicar:<\/em> por qué solo cambiaron los repositorios y cómo se evita la inyección SQL.<\/p>"
+  },
+  {
+    "titulo": "S10 · La calidad de los datos",
+    "activos": [
+      "s9",
+      "s10"
+    ],
+    "html": "<p>Bean Validation, combos con objetos, integridad referencial, <code>FilteredList<\/code> y autocompletado. <em>Debes poder explicar:<\/em> qué capa valida cada regla.<\/p>"
+  },
+  {
+    "titulo": "S11 · El negocio",
+    "activos": [
+      "s10",
+      "s11"
+    ],
+    "html": "<p>Cabecera–detalle, <code>BigDecimal<\/code>, transacción con <code>saveWith<\/code>, <code>AND stock &gt;= ?<\/code>, estados. <em>Debes poder demostrar:<\/em> la venta de S/ 21.60 y el rollback con 999 unidades.<\/p>"
+  },
+  {
+    "titulo": "Checklist para el día de la evaluación",
+    "activos": [
+      "s7",
+      "s8",
+      "s9",
+      "s10",
+      "s11"
+    ],
+    "html": "<ul><li>La aplicación arranca con la BD vacía y crea tablas y semillas sola.<\/li><li>CRUD de al menos un maestro con validación y mensajes claros.<\/li><li>Una venta completa y el caso de stock insuficiente.<\/li><li>Cada integrante explica una capa y la modifica en vivo.<\/li><\/ul>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "Un controlador que ejecuta SQL directamente viola…",
+    "opciones": [
+      "La separación en capas",
+      "El polimorfismo",
+      "El patrón Builder"
+    ],
+    "correcta": 0,
+    "explicacion": "El acceso a datos pertenece a los repositorios."
+  },
+  {
+    "texto": "¿Qué hace posible que JavaFX cree controladores con constructor con parámetros?",
+    "opciones": [
+      "<code>setControllerFactory<\/code>",
+      "<code>@FXML<\/code>",
+      "<code>Platform.runLater<\/code>"
+    ],
+    "correcta": 0,
+    "explicacion": "FXMLLoader le pide el controlador al contenedor."
+  },
+  {
+    "texto": "¿Qué evita la inyección SQL?",
+    "opciones": [
+      "Concatenar con cuidado",
+      "<code>PreparedStatement<\/code> con parámetros <code>?<\/code>",
+      "Usar H2"
+    ],
+    "correcta": 1,
+    "explicacion": "Los datos nunca se interpretan como SQL."
+  },
+  {
+    "texto": "¿Dónde se declara que un producto debe tener categoría?",
+    "opciones": [
+      "En el CSS",
+      "Con <code>@NotNull<\/code> en el modelo y una FK en la BD",
+      "En el menú"
+    ],
+    "correcta": 1,
+    "explicacion": "Validación en el modelo y la integridad en la base de datos."
+  },
+  {
+    "texto": "En la venta, ¿qué garantiza \"todo o nada\"?",
+    "opciones": [
+      "La transacción con commit/rollback",
+      "El ObservableList",
+      "El record TotalesVenta"
+    ],
+    "correcta": 0,
+    "explicacion": "Cabecera, detalles y stock se confirman juntos o no se confirman."
+  },
+  {
+    "texto": "¿Qué tipo usarías para el total de la venta?",
+    "opciones": [
+      "float",
+      "double",
+      "BigDecimal"
+    ],
+    "correcta": 2,
+    "explicacion": "Dinero exacto."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var CRIT = [["Diseña e implementa una arquitectura por capas separando vista, controlador, servicio, entidades y acceso a datos.", 20], ["Demuestra el flujo completo de persistencia mediante un primer listado presentado en la interfaz gráfica.", 10], ["Implementa un CRUD persistente con formularios, tablas, eventos, validaciones y manejo de errores.", 20], ["Gestiona objetos relacionados y sus reglas de asociación.", 15], ["Desarrolla un flujo de negocio mediante cabecera y detalle, incorporando cálculos, validaciones, actualización de estado y consistencia.", 20], ["Sustentación (6 subaspectos)", 15]];
+    var PTS = { A: 20, B: 15, C: 10, D: 5 };
+    var t = document.querySelector('[data-rubrica]');
+    var h = '<tr><th>Criterio (sílabo)</th><th class="num">Peso</th><th>Nivel</th></tr>';
+    CRIT.forEach(function (c, i) {
+      h += '<tr><td>' + c[0] + '</td><td class="num">' + c[1] + '</td><td><select data-c="' + i + '" aria-label="Nivel del criterio ' + (i + 1) + '">'
+        + '<option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select></td></tr>';
+    });
+    t.innerHTML = h;
+    function calcular() {
+      var nota = 0, falt = 0;
+      CRIT.forEach(function (c, i) {
+        var v = t.querySelector('[data-c="' + i + '"]').value;
+        if (!v) falt++; else nota += c[1] / 100 * PTS[v];
+      });
+      var n = Math.round(nota * 100) / 100;
+      document.querySelector('[data-nota]').innerHTML = '<div class="estado ' + (falt ? 'aviso' : (n >= 13 ? 'ok' : 'error')) + '"><span class="icono">' + (falt ? '📝' : (n >= 13 ? '✅' : '⚠')) + '</span><div><strong>Nota estimada: ' + n.toFixed(2) + ' / 20</strong>'
+        + (falt ? 'Faltan ' + falt + ' criterios por autoevaluar.' : (n >= 13 ? 'Aprobatoria (mínimo 13). Prepara evidencias para sostener cada nivel.' : 'Por debajo de 13: revisa los criterios en C o D antes de la sustentación.')) + '</div></div>';
+    }
+    t.addEventListener('change', calcular);
+    calcular();
+
+  })();
+  </script>
+</body>
+</html>

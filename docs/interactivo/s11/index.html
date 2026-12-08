@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S11 · Flujo cabecera–detalle: la venta · POO MiMarket</title>
+  <meta name="description" content="Venta cabecera–detalle: carrito, totales con BigDecimal e IGV incluido, transacción todo-o-nada con saveWith, control de stock y estados de venta.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Sesión 11 · <span data-dato="fecha"></span></span>
+      <h1>Flujo cabecera–detalle: la venta</h1>
+      <p>Vender es el corazón de MiMarket: una <strong>cabecera</strong> (cliente, usuario, totales) y varias líneas de <strong>detalle</strong>. Recorre una venta de S/ 21.60 hasta la base de datos y, en el laboratorio, arma el carrito y provoca un <em>rollback</em>.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Una venta, todo o nada</h2>
+      <p class="bajada">Las cajas iluminadas participan en cada momento de la venta. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Flujo de registro de una venta</title>
+          <desc id="svg-desc">Carrito en VentaController, TotalesVenta con BigDecimal, VentaServiceImp abre transacción, repositorios con saveWith y base de datos.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: arma el carrito y registra</h2>
+      <p class="bajada">Stock inicial de la guía: Leche 24, Arroz 50, Coca-Cola 36. Agrega 999 Coca-Colas y registra para ver el rollback.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" onsubmit="return false">
+          <div class="fila">
+            <div class="campo"><label for="prod">Producto</label><select id="prod"></select></div>
+            <div class="campo"><label for="cant">Cantidad</label><input id="cant" type="number" min="1" value="2"></div>
+          </div>
+          <div class="lab-acciones">
+            <button class="boton" type="button" data-agregar>Agregar al carrito</button>
+            <button class="boton primario" type="button" data-registrar>Registrar venta</button>
+            <button class="boton" type="button" data-reset>Reiniciar</button>
+          </div>
+          <div data-carrito></div>
+          <div data-totales></div>
+        </form>
+        <div class="tarjeta">
+          <h3>Base de datos</h3>
+          <div data-stock></div>
+          <pre class="lab-salida" data-salida></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 11;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "carrito",
+      "x": 106,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Carrito",
+      "sub": "VentaController"
+    },
+    {
+      "id": "tot",
+      "x": 278,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "TotalesVenta",
+      "sub": "BigDecimal"
+    },
+    {
+      "id": "serv",
+      "x": 450,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "VentaServiceImp",
+      "sub": "transacción"
+    },
+    {
+      "id": "repo",
+      "x": 622,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Repositorios",
+      "sub": "saveWith(conn)"
+    },
+    {
+      "id": "db",
+      "x": 794,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "H2",
+      "sub": "venta + detalle + stock"
+    }
+  ],
+  "flechas": [
+    [
+      "carrito",
+      "tot",
+      "ida"
+    ],
+    [
+      "tot",
+      "serv",
+      "ida"
+    ],
+    [
+      "serv",
+      "repo",
+      "ida"
+    ],
+    [
+      "repo",
+      "db",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "El carrito: detalle en memoria",
+    "activos": [
+      "carrito"
+    ],
+    "html": "<p>Cliente <em>Clientes varios<\/em>; agregas 2 × Leche Gloria 1 L (4.50) = <strong>9.00<\/strong> y 3 × Arroz Costeño 1 kg (4.20) = <strong>12.60<\/strong>. Cada línea es un <code>VentaDetalle<\/code> en una <code>ObservableList<\/code>.<\/p>"
+  },
+  {
+    "titulo": "¿Por qué no double?",
+    "activos": [
+      "tot"
+    ],
+    "html": "<p>En <code>jshell<\/code>: <code>0.1 + 0.2<\/code> = <code>0.30000000000000004<\/code>. Con miles de ventas, los céntimos \"aparecen\" y \"desaparecen\". El dinero se calcula con <code>BigDecimal<\/code>.<\/p>"
+  },
+  {
+    "titulo": "IGV incluido en el precio",
+    "activos": [
+      "carrito",
+      "tot"
+    ],
+    "html": "<pre><code>BigDecimal total = ... .setScale(2, RoundingMode.HALF_UP);          // 21.60\nBigDecimal base  = total.divide(new BigDecimal(&quot;1.18&quot;), 2, RoundingMode.HALF_UP); // 18.31\nBigDecimal igv   = total.subtract(base);                                  // 3.29<\/code><\/pre><p>Los precios del minimarket <strong>ya incluyen<\/strong> IGV: base = total / 1.18.<\/p>"
+  },
+  {
+    "titulo": "El servicio abre la transacción",
+    "activos": [
+      "serv",
+      "db"
+    ],
+    "html": "<pre><code>try (Connection conn = dataSource.getConnection()) {\n    conn.setAutoCommit(false);\n    try {\n        ventaRepo.saveWith(conn, venta);\n        for (VentaDetalle d : detalles) { detalleRepo.saveWith(conn, d); descontarStock(conn, d); }\n        conn.commit();\n    } catch (Exception e) {\n        conn.rollback();\n        throw e;\n    }\n}<\/code><\/pre>"
+  },
+  {
+    "titulo": "La misma conexión para todo",
+    "activos": [
+      "serv",
+      "repo",
+      "db"
+    ],
+    "html": "<p><code>saveWith(conn, entidad)<\/code>: los repositorios usan <strong>la conexión del servicio<\/strong>, así cabecera, detalles y stock están en la misma transacción.<\/p><pre><code>UPDATE producto SET stock = stock - ? WHERE id_producto = ? AND stock &gt;= ?<\/code><\/pre><p>Si la fila no se actualiza, no había stock: se lanza la excepción y se hace <em>rollback<\/em>. La base de datos garantiza el stock aunque dos cajas vendan a la vez.<\/p>"
+  },
+  {
+    "titulo": "Commit: Leche 24 → 22, Arroz 50 → 47",
+    "activos": [
+      "carrito",
+      "tot",
+      "serv",
+      "repo",
+      "db"
+    ],
+    "html": "<p>Todo salió bien: <code>commit()<\/code>. La venta queda en estado <code>REGISTRADA<\/code>.<\/p>"
+  },
+  {
+    "titulo": "Estados: una venta no se borra, se anula",
+    "activos": [
+      "serv"
+    ],
+    "html": "<pre><code>public enum EstadoVenta {\n    REGISTRADA(&quot;Registrada&quot;), ANULADA(&quot;Anulada&quot;);\n    public boolean puedeAnularse() { return this == REGISTRADA; }\n}<\/code><\/pre><p>Anular devuelve el stock, también dentro de una transacción.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "Total S/ 21.60 con IGV incluido. ¿Base imponible?",
+    "opciones": [
+      "17.71",
+      "18.31",
+      "21.60"
+    ],
+    "correcta": 1,
+    "explicacion": "21.60 / 1.18 = 18.305… → 18.31 con HALF_UP; IGV = 3.29."
+  },
+  {
+    "texto": "¿Por qué se usa <code>BigDecimal<\/code> para el dinero?",
+    "opciones": [
+      "Es más rápido",
+      "Representa decimales exactos, sin errores de punto flotante",
+      "Lo exige H2"
+    ],
+    "correcta": 1,
+    "explicacion": "double no representa exactamente 0.1; BigDecimal sí."
+  },
+  {
+    "texto": "Si el tercer detalle falla por stock, ¿qué queda guardado?",
+    "opciones": [
+      "La cabecera y dos detalles",
+      "Nada: rollback deshace todo",
+      "Solo la cabecera"
+    ],
+    "correcta": 1,
+    "explicacion": "Transacción: todo o nada."
+  },
+  {
+    "texto": "¿Para qué sirve <code>saveWith(conn, entidad)<\/code>?",
+    "opciones": [
+      "Para abrir una conexión nueva",
+      "Para guardar usando la conexión (y transacción) que abrió el servicio",
+      "Para guardar en un archivo"
+    ],
+    "correcta": 1,
+    "explicacion": "Si cada repositorio abriera su propia conexión, no habría una única transacción."
+  },
+  {
+    "texto": "¿Qué aporta <code>AND stock &gt;= ?<\/code> en el UPDATE?",
+    "opciones": [
+      "Nada",
+      "Que la BD garantice que el stock nunca quede negativo, incluso con ventas simultáneas",
+      "Ordena los productos"
+    ],
+    "correcta": 1,
+    "explicacion": "Si no se actualiza ninguna fila, no había stock suficiente."
+  },
+  {
+    "texto": "¿Cómo se \"elimina\" una venta registrada?",
+    "opciones": [
+      "DELETE FROM venta",
+      "Se anula: estado ANULADA y se devuelve el stock",
+      "No se puede tocar"
+    ],
+    "correcta": 1,
+    "explicacion": "Los documentos comerciales no se borran; se anulan dejando rastro."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var stock, carrito, ventas;
+    var CAT = [{ id: 1, nombre: 'Leche Gloria 1 L', pu: 450 }, { id: 2, nombre: 'Arroz Costeño 1 kg', pu: 420 }, { id: 3, nombre: 'Coca-Cola 500 ml', pu: 300 }];
+    var sel = document.getElementById('prod');
+    CAT.forEach(function (p) { sel.appendChild(Curso.el('option', { value: p.id, texto: p.nombre + ' · ' + (p.pu / 100).toFixed(2) })); });
+    function reset() { stock = { 1: 24, 2: 50, 3: 36 }; carrito = []; ventas = 0; document.querySelector('[data-salida]').textContent = ''; pintar(); }
+    // Totales en céntimos enteros: base = round(total / 1.18) con HALF_UP.
+    function totales() {
+      var total = carrito.reduce(function (s, d) { return s + d.cant * d.pu; }, 0);
+      var base = Math.round(total * 100 / 118);
+      return { total: total, base: base, igv: total - base };
+    }
+    function pintar() {
+      var h = '<table class="tabla-lab"><tr><th>Producto</th><th class="num">Cant.</th><th class="num">P. Unit.</th><th class="num">Subtotal</th></tr>';
+      carrito.forEach(function (d) { h += '<tr><td>' + d.nombre + '</td><td class="num">' + d.cant + '</td><td class="num">' + (d.pu / 100).toFixed(2) + '</td><td class="num">' + (d.cant * d.pu / 100).toFixed(2) + '</td></tr>'; });
+      document.querySelector('[data-carrito]').innerHTML = h + '</table>';
+      var t = totales();
+      document.querySelector('[data-totales]').innerHTML = '<p>Base imponible <strong>' + Curso.soles(t.base) + '</strong> · IGV <strong>' + Curso.soles(t.igv) + '</strong> · Total <strong>' + Curso.soles(t.total) + '</strong></p>';
+      var s = '<table class="tabla-lab"><tr><th>producto</th><th class="num">stock</th></tr>';
+      CAT.forEach(function (p) { s += '<tr><td>' + p.nombre + '</td><td class="num">' + stock[p.id] + '</td></tr>'; });
+      document.querySelector('[data-stock]').innerHTML = s + '</table><p class="estado-semana">Ventas registradas: ' + ventas + '</p>';
+    }
+    document.querySelector('[data-agregar]').addEventListener('click', function () {
+      var p = CAT.filter(function (x) { return String(x.id) === sel.value; })[0];
+      var c = parseInt(document.getElementById('cant').value, 10);
+      if (!(c > 0)) return;
+      carrito.push({ id: p.id, nombre: p.nombre, pu: p.pu, cant: c });
+      pintar();
+    });
+    document.querySelector('[data-registrar]').addEventListener('click', function () {
+      var out = [];
+      if (!carrito.length) { document.querySelector('[data-salida]').textContent = 'El carrito está vacío.'; return; }
+      var copia = JSON.parse(JSON.stringify(stock));
+      out.push('conn.setAutoCommit(false)', 'INSERT INTO venta ... (total ' + (totales().total / 100).toFixed(2) + ')');
+      for (var i = 0; i < carrito.length; i++) {
+        var d = carrito[i];
+        out.push('INSERT INTO venta_detalle ... ' + d.nombre + ' x ' + d.cant);
+        if (copia[d.id] >= d.cant) { copia[d.id] -= d.cant; out.push('UPDATE producto SET stock = stock - ' + d.cant + ' ... AND stock >= ' + d.cant + '  → 1 fila'); }
+        else {
+          out.push('UPDATE producto SET stock = stock - ' + d.cant + ' ... AND stock >= ' + d.cant + '  → 0 filas', '⛔ Stock insuficiente de ' + d.nombre, 'conn.rollback()  → ningún stock cambió, no se creó la venta');
+          document.querySelector('[data-salida]').textContent = out.join('\n');
+          return;
+        }
+      }
+      stock = copia; ventas++; carrito = [];
+      out.push('conn.commit()  ✅ venta REGISTRADA');
+      document.querySelector('[data-salida]').textContent = out.join('\n');
+      pintar();
+    });
+    document.querySelector('[data-reset]').addEventListener('click', reset);
+    reset();
+
+  })();
+  </script>
+</body>
+</html>

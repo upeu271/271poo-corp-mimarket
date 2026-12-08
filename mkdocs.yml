@@ -1,11 +1,14 @@
-site_name: "{{PROYECTO}}"
-site_url: "https://upeu271.github.io/271siglacurso-corp-proyecto/"
-repo_url: "https://github.com/upeu271/271siglacurso-corp-proyecto"
-repo_name: "upeu271/271siglacurso-corp-proyecto"
+site_name: "POO · MiMarket (SysVentas)"
+site_description: "Guía interactiva del curso Programación Orientada a Objetos 2027-1: construye SysVentas, el sistema de ventas de un minimarket, sesión por sesión."
+site_author: "David Mamani Pari"
+site_url: "https://upeu271.github.io/271poo-corp-mimarket/"
+repo_url: "https://github.com/upeu271/271poo-corp-mimarket"
+repo_name: "upeu271/271poo-corp-mimarket"
 docs_dir: docs
 
 nav:
   - Inicio: index.md
+  - Explicaciones interactivas: https://upeu271.github.io/271poo-corp-mimarket/interactivo/
   - Guía de Proyecto Sello:
       - Guía del proyecto: proyecto-sello/index.md
       - Brief técnico: proyecto-sello/brief.md
@@ -13,53 +16,89 @@ nav:
       - Producto U2: proyecto-sello/u2-producto.md
       - Producto U3 / Producto Final: proyecto-sello/u3-producto.md
       - Matriz de competencias: proyecto-sello/matriz-competencias.md
-  - Silabos:
-      - Silabo 2026-2: silabo_curso_2026_2.md
-      # Descomentar cuando termine la revisión (y quitar la línea del .gitignore):
-      # - Silabo 2027-1: silabo_curso_2027_1.md
-  - "I. {{NOMBRE_UNIDAD_1}}":
-      - "S1 - {{TEMA_S1}}": sesiones/S01_Tema.md
-      - "S2 - {{TEMA_S2}}": sesiones/S02_Tema.md
-      - "S3 - {{TEMA_S3}}": sesiones/S03_Tema.md
-      - "S4 - {{TEMA_S4}}": sesiones/S04_Tema.md
-      - "S5 - Evaluación de la Unidad I": sesiones/S05_Evaluacion_Unidad_1.md
-  - "II. {{NOMBRE_UNIDAD_2}}":
-      - "S6 - {{TEMA_S6}}": sesiones/S06_Tema.md
-      - "S7 - {{TEMA_S7}}": sesiones/S07_Tema.md
-      - "S8 - {{TEMA_S8}}": sesiones/S08_Tema.md
-      - "S9 - {{TEMA_S9}}": sesiones/S09_Tema.md
-      - "S10 - {{TEMA_S10}}": sesiones/S10_Tema.md
-      - "S11 - {{TEMA_S11}}": sesiones/S11_Tema.md
+  # Sílabo 2027-1: está en revisión y .gitignore lo excluye del repositorio.
+  # Cuando se apruebe, quita las dos líneas del .gitignore y descomenta estas:
+  # - Sílabo:
+  #     - Sílabo 2027-1: silabo_curso_2027_1.md
+  - "I. Fundamentos de la POO":
+      - "S1 - Entorno Java y repaso de fundamentos": sesiones/S01_Entorno_Repaso_Fundamentos.md
+      - "S2 - Clases, objetos y encapsulamiento": sesiones/S02_Clases_Objetos_Encapsulamiento.md
+      - "S3 - Modelado del dominio y relaciones": sesiones/S03_Modelado_Dominio_Relaciones.md
+      - "S4 - Herencia, interfaces y polimorfismo": sesiones/S04_Herencia_Interfaces_Polimorfismo.md
+      - "S5 - Genéricos, colecciones y CRUD en memoria": sesiones/S05_Genericos_Colecciones_CRUD.md
+      - "S6 - Evaluación de la Unidad I": sesiones/S06_Evaluacion_Unidad_1.md
+  - "II. Escritorio con GUI y persistencia":
+      - "S7 - JavaFX y patrón MVC": sesiones/S07_JavaFX_MVC.md
+      - "S8 - Capas, inyección de dependencias y componentes": sesiones/S08_Capas_DI_Componentes.md
+      - "S9 - JDBC y CRUD persistente": sesiones/S09_JDBC_CRUD_Persistente.md
+      - "S10 - Validación, objetos relacionados y búsqueda": sesiones/S10_Validacion_Relaciones_Busqueda.md
+      - "S11 - Flujo cabecera–detalle: la venta": sesiones/S11_Flujo_Cabecera_Detalle.md
       - "S12 - Evaluación de la Unidad II": sesiones/S12_Evaluacion_Unidad_2.md
-  - "III. {{NOMBRE_UNIDAD_3}}":
-      - "S13 - {{TEMA_S13}}": sesiones/S13_Tema.md
-      - "S14 - {{TEMA_S14}}": sesiones/S14_Tema.md
+  - "III. Proyecto integrador":
+      - "S13 - Acceso, sesión y personalización": sesiones/S13_Acceso_Sesion_Personalizacion.md
+      - "S14 - Comprobantes, reportes y distribución": sesiones/S14_Comprobantes_Reportes_Distribucion.md
       - "S15 - Evaluación de la Unidad III": sesiones/S15_Evaluacion_Unidad_3.md
-      - "S16 - Continuación de la evaluación de la Unidad III": sesiones/S16_Continuacion_Evaluacion.md
+      - "S16 - Continuación de la evaluación": sesiones/S16_Continuacion_Evaluacion.md
 
 theme:
   name: material
   custom_dir: overrides
   language: es
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
   features:
     - navigation.instant
     - navigation.tracking
     - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
     - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
 
 markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
   - tables
+  - def_list
+  - footnotes
+  - pymdownx.details
   - pymdownx.magiclink
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - toc:
       permalink: true
 
+extra_css:
+  - recursos/extra.css
+
 plugins:
-  - search
+  - search:
+      lang: es

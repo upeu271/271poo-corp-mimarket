@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S14 · Comprobantes, reportes y distribución · POO MiMarket</title>
+  <meta name="description" content="Comprobante PDF a partir de un DTO, reportes declarativos con Builder y filtros, consultas de agregación y empaquetado con jpackage.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Sesión 14 · <span data-dato="fecha"></span></span>
+      <h1>Comprobantes, reportes y distribución</h1>
+      <p>Una venta no termina sin su <strong>comprobante</strong>, el dueño necesita <strong>reportes</strong> y doña Rosa quiere abrir SysVentas con doble clic. Recorre el camino de una venta hasta el PDF y el instalador, y filtra ventas en el laboratorio.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De la venta al PDF y al instalador</h2>
+      <p class="bajada">Tres entregables: comprobante, reportes y paquete. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Comprobantes, reportes y distribución</title>
+          <desc id="svg-desc">Venta, DTO Comprobante, PDF y ticket; Reporte descrito con Builder y ReportePanel; Maven y jpackage producen la aplicación.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: reporte de ventas con filtros</h2>
+      <p class="bajada">Datos de ejemplo. Combina filtros y observa el SQL que se arma y los totales agrupados.</p>
+      <div class="tarjeta">
+        <div class="fila">
+          <div class="campo"><label for="desde">Desde</label><input id="desde" type="date" value="2027-06-01"></div>
+          <div class="campo"><label for="hasta">Hasta</label><input id="hasta" type="date" value="2027-06-30"></div>
+          <div class="campo"><label for="cli">Cliente</label><select id="cli"><option value="">(todos)</option><option>Clientes varios</option><option>Bodega Rosa</option><option>Juan Quispe</option></select></div>
+          <div class="campo"><label for="est">Estado</label><select id="est"><option value="">(todos)</option><option>REGISTRADA</option><option>ANULADA</option></select></div>
+        </div>
+        <pre class="lab-salida" data-sql></pre>
+        <div class="rejilla-2">
+          <div data-tabla></div>
+          <div data-grupo></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 14;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "venta",
+      "x": 106,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Venta",
+      "sub": "registrada"
+    },
+    {
+      "id": "dto",
+      "x": 278,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Comprobante",
+      "sub": "DTO"
+    },
+    {
+      "id": "pdf",
+      "x": 450,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "PDF / ticket",
+      "sub": "OpenPDF"
+    },
+    {
+      "id": "rep",
+      "x": 622,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "Reporte",
+      "sub": "Builder + ReportePanel"
+    },
+    {
+      "id": "pkg",
+      "x": 794,
+      "y": 70,
+      "w": 150,
+      "h": 56,
+      "texto": "jpackage",
+      "sub": "app-image"
+    }
+  ],
+  "flechas": [
+    [
+      "venta",
+      "dto",
+      "ida"
+    ],
+    [
+      "dto",
+      "pdf",
+      "ida"
+    ],
+    [
+      "pdf",
+      "rep",
+      "ida"
+    ],
+    [
+      "rep",
+      "pkg",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Un DTO para el comprobante",
+    "activos": [
+      "venta",
+      "dto"
+    ],
+    "html": "<p><code>Comprobante<\/code> reúne lo que el documento necesita (emisor, cliente, ítems, totales, QR) sin exponer las entidades. El PDF y el ticket se generan desde el mismo DTO.<\/p>"
+  },
+  {
+    "titulo": "PDF con vista previa",
+    "activos": [
+      "dto",
+      "pdf"
+    ],
+    "html": "<p>OpenPDF arma cabecera, tabla de ítems y totales; PDFBox lo muestra como imagen para la vista previa. Si hay ticketera, se imprime con escpos.<\/p>"
+  },
+  {
+    "titulo": "Reportes declarativos (Builder)",
+    "activos": [
+      "rep"
+    ],
+    "html": "<pre><code>Reporte r = Reporte.nuevo(&quot;Ventas por fecha&quot;)\n    .empresa(&quot;Mi Empresa SAC&quot;, &quot;RUC 20123456789&quot;, &quot;Av. Principal 123&quot;)\n    .rangoFechas(LocalDate.now().withDayOfMonth(1), LocalDate.now())\n    .columna(ColumnaReporte.texto(&quot;Cliente&quot;, 4))\n    .columna(ColumnaReporte.moneda(&quot;Total&quot;, 2).sumar())\n    .datos(p -&gt; miServicio.buscar((LocalDate) p.get(&quot;desde&quot;), (LocalDate) p.get(&quot;hasta&quot;)))\n    .build();<\/code><\/pre><p>Agregar un reporte = describirlo; <code>ReportePanel<\/code> arma el formulario, ejecuta la consulta en segundo plano y genera el PDF.<\/p>"
+  },
+  {
+    "titulo": "Consultas con filtros dinámicos",
+    "activos": [
+      "rep"
+    ],
+    "html": "<p>El repositorio agrega condiciones solo para los filtros que el usuario llenó, siempre con parámetros <code>?<\/code>. Los totales se agrupan con <code>GROUP BY<\/code> o con <code>Collectors.groupingBy<\/code>.<\/p>"
+  },
+  {
+    "titulo": "Preparar la distribución",
+    "activos": [
+      "pkg"
+    ],
+    "html": "<p>Maven copia el JAR y todas las dependencias a <code>target/dist<\/code>. La base de datos pasa a <code>~/mimarket<\/code>: la carpeta de instalación puede no tener permisos de escritura.<\/p>"
+  },
+  {
+    "titulo": "jpackage",
+    "activos": [
+      "pkg"
+    ],
+    "html": "<pre><code>jpackage --type app-image --name MiMarket --input target/dist \\\n  --main-jar SysVentas-1.0-SNAPSHOT.jar \\\n  --main-class pe.edu.upeu.sysventas.App --dest target/instalador<\/code><\/pre><p>Incluye un JRE recortado: el usuario no necesita instalar Java.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Por qué el PDF se genera desde un DTO <code>Comprobante<\/code> y no desde la entidad <code>Venta<\/code>?",
+    "opciones": [
+      "Por velocidad",
+      "Para reunir solo los datos del documento y desacoplar la presentación del modelo",
+      "Porque Venta no tiene getters"
+    ],
+    "correcta": 1,
+    "explicacion": "El mismo DTO alimenta el PDF y el ticket."
+  },
+  {
+    "texto": "¿Qué ventaja tiene describir un reporte con un Builder?",
+    "opciones": [
+      "Ninguna",
+      "Agregar reportes sin programar otra pantalla",
+      "Ocupa menos memoria"
+    ],
+    "correcta": 1,
+    "explicacion": "ReportePanel interpreta la descripción."
+  },
+  {
+    "texto": "¿Cómo se arman los filtros opcionales del reporte sin riesgo de inyección?",
+    "opciones": [
+      "Concatenando los valores",
+      "Agregando condiciones solo para filtros llenos, siempre con <code>?<\/code>",
+      "Usando LIKE con todo"
+    ],
+    "correcta": 1,
+    "explicacion": "El SQL crece dinámicamente pero los datos siguen siendo parámetros."
+  },
+  {
+    "texto": "Un reporte sin resultados calcula el promedio. ¿Qué cuidas?",
+    "opciones": [
+      "Nada",
+      "La división entre cero",
+      "El color"
+    ],
+    "correcta": 1,
+    "explicacion": "Con 0 filas, el promedio debe ser 0 y no una excepción."
+  },
+  {
+    "texto": "¿Qué produce <code>jpackage --type app-image<\/code>?",
+    "opciones": [
+      "Solo un JAR",
+      "Una carpeta con la aplicación y un JRE incluido",
+      "Un script SQL"
+    ],
+    "correcta": 1,
+    "explicacion": "El usuario no necesita instalar Java."
+  },
+  {
+    "texto": "¿Por qué la base de datos se mueve a <code>~/mimarket<\/code> en la versión instalada?",
+    "opciones": [
+      "Por estética",
+      "La carpeta de instalación puede no tener permisos de escritura",
+      "Porque H2 lo exige"
+    ],
+    "correcta": 1,
+    "explicacion": "Los datos del usuario van en su carpeta personal."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var V = [
+      ['2027-06-02', 'Clientes varios', 'REGISTRADA', 2160], ['2027-06-05', 'Bodega Rosa', 'REGISTRADA', 15890],
+      ['2027-06-09', 'Juan Quispe', 'ANULADA', 900], ['2027-06-12', 'Clientes varios', 'REGISTRADA', 1260],
+      ['2027-06-18', 'Bodega Rosa', 'REGISTRADA', 8420], ['2027-06-25', 'Juan Quispe', 'REGISTRADA', 3550],
+      ['2027-07-01', 'Clientes varios', 'REGISTRADA', 4500]
+    ];
+    function v(id) { return document.getElementById(id).value; }
+    function act() {
+      var sql = 'SELECT ... FROM venta v JOIN cliente c ... WHERE 1=1', par = [];
+      if (v('desde')) { sql += '\n  AND v.fecha_gener >= ?'; par.push(v('desde')); }
+      if (v('hasta')) { sql += '\n  AND v.fecha_gener <= ?'; par.push(v('hasta')); }
+      if (v('cli')) { sql += '\n  AND c.nombres = ?'; par.push(v('cli')); }
+      if (v('est')) { sql += '\n  AND v.estado = ?'; par.push(v('est')); }
+      document.querySelector('[data-sql]').textContent = sql + '\n\nparámetros: ' + JSON.stringify(par);
+      var f = V.filter(function (x) {
+        return (!v('desde') || x[0] >= v('desde')) && (!v('hasta') || x[0] <= v('hasta')) && (!v('cli') || x[1] === v('cli')) && (!v('est') || x[2] === v('est'));
+      });
+      var h = '<table class="tabla-lab"><tr><th>Fecha</th><th>Cliente</th><th>Estado</th><th class="num">Total</th></tr>', tot = 0;
+      f.forEach(function (x) { tot += x[3]; h += '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td><td class="num">' + (x[3] / 100).toFixed(2) + '</td></tr>'; });
+      var prom = f.length ? Math.round(tot / f.length) : 0;
+      document.querySelector('[data-tabla]').innerHTML = h + '</table><p>' + f.length + ' venta(s) · Total <strong>' + Curso.soles(tot) + '</strong> · Promedio <strong>' + Curso.soles(prom) + '</strong>' + (f.length ? '' : ' (sin división por cero)') + '</p>';
+      var g = {};
+      f.forEach(function (x) { g[x[1]] = (g[x[1]] || 0) + x[3]; });
+      var gh = '<h3>groupingBy(cliente, summing)</h3><table class="tabla-lab"><tr><th>Cliente</th><th class="num">Total</th></tr>';
+      Object.keys(g).forEach(function (k) { gh += '<tr><td>' + k + '</td><td class="num">' + (g[k] / 100).toFixed(2) + '</td></tr>'; });
+      document.querySelector('[data-grupo]').innerHTML = gh + '</table>';
+    }
+    ['desde', 'hasta', 'cli', 'est'].forEach(function (id) { document.getElementById(id).addEventListener('input', act); });
+    act();
+
+  })();
+  </script>
+</body>
+</html>

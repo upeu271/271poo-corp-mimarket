@@ -1,40 +1,25 @@
-<!-- Logo: guarda la imagen en docs/assets/logo.png y quita este comentario.
+<h1 align="center">SysVentas · MiMarket</h1>
+
+<h3 align="center">Sistema de ventas de escritorio<br />para un minimarket</h3>
+
+<p align="center">Proyecto Sello del curso Programación Orientada a Objetos 2027-1<br />Docente: David Mamani Pari</p>
+
 <p align="center">
-  <img src="docs/assets/logo.png" alt="{{PROYECTO}}" width="300" />
-</p>
--->
-
-<h1 align="center">{{PROYECTO}}</h1>
-
-<!-- Ejemplo: Plataforma distribuida de pedidos y pagos<br />para comercio electrónico -->
-<h3 align="center">Plataforma de {{QUE_GESTIONA}}<br />para {{TIPO_DE_ORGANIZACION}}</h3>
-
-<p align="center">Proyecto Sello del curso {{CURSO}}<br />Docente: {{DOCENTE}}</p>
-
-<!-- Iconos de ejemplo: deja solo las tecnologías de tu proyecto (catálogo: https://devicon.dev). -->
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/angular/angular-original.svg" alt="Angular" height="40" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="Spring Boot" height="40" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="Java" height="40" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" height="40" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/maven/maven-original.svg" alt="Maven" height="40" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/keycloak" alt="Keycloak" height="40" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/intellij/intellij-original.svg" alt="IntelliJ IDEA" height="40" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="Docker" height="40" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" height="40" />
 </p>
 
 <p align="center">
-<!-- Ajusta nombre y versión a las tecnologías de tu proyecto (https://shields.io). -->
-  <img src="https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 22" />
-  <img src="https://img.shields.io/badge/Spring_Boot-4.0-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 4.0" />
   <img src="https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" />
-  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 17" />
-  <img src="https://img.shields.io/badge/Seguridad-Keycloak_26-1F2937?style=flat-square&logo=keycloak&logoColor=white" alt="Seguridad Keycloak 26" />
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-  <a href="https://github.com/upeu271/271siglacurso-corp-proyecto/actions/workflows/deploy.yml"><img src="https://github.com/upeu271/271siglacurso-corp-proyecto/actions/workflows/deploy.yml/badge.svg" alt="Publicación del sitio" /></a>
+  <img src="https://img.shields.io/badge/JavaFX-21-3C78D8?style=flat-square" alt="JavaFX 21" />
+  <img src="https://img.shields.io/badge/H2-2.4-1F6FB2?style=flat-square" alt="H2 2.4" />
+  <img src="https://img.shields.io/badge/Lombok-1.18-BC4521?style=flat-square" alt="Lombok" />
+  <a href="https://github.com/upeu271/271poo-corp-mimarket/actions/workflows/deploy.yml"><img src="https://github.com/upeu271/271poo-corp-mimarket/actions/workflows/deploy.yml/badge.svg" alt="Publicación del sitio" /></a>
 </p>
 
 <p align="center">
@@ -42,253 +27,95 @@
   <a href="#módulos-principales">Módulos</a> &nbsp;·&nbsp;
   <a href="#roles-y-permisos">Roles</a> &nbsp;·&nbsp;
   <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp;
-  <a href="#instalación">Instalación</a> &nbsp;·&nbsp;
+  <a href="#cómo-usar-la-guía">Guía</a> &nbsp;·&nbsp;
   <a href="#entregables">Entregables</a> &nbsp;·&nbsp;
-  <a href="#equipo">Equipo</a> &nbsp;·&nbsp;
-  <a href="https://upeu271.github.io/271siglacurso-corp-proyecto/">Documentación</a> &nbsp;·&nbsp;
-  <a href="{{URL_PRODUCCION}}">Demo</a>
+  <a href="https://upeu271.github.io/271poo-corp-mimarket/">Documentación</a>
 </p>
 
 ---
 
 ## Descripción general
 
-**{{PROYECTO}}** es {{QUE_ES_Y_PARA_QUIEN}}:
+**SysVentas** es el proyecto de referencia del curso: un sistema de escritorio en Java para registrar las ventas de *MiMarket*, un minimarket de barrio. Este repositorio contiene la **guía interactiva** con la que cada estudiante lo construye sesión por sesión (con todo el código dentro de las guías) y, en [`proyecto/SysVentas`](proyecto/SysVentas), el **proyecto final terminado** como solución de referencia.
 
-- **{{AREA_1}}:** {{QUE_RESUELVE_1}}.
-- **{{AREA_2}}:** {{QUE_RESUELVE_2}}.
-- **{{AREA_3}}:** {{QUE_RESUELVE_3}}.
-
-<table>
-  <tr>
-    <td align="center" width="25%"><b>{{CIFRA_1}}</b><br /><sub>{{QUE_MIDE_1}}</sub></td>
-    <td align="center" width="25%"><b>{{CIFRA_2}}</b><br /><sub>{{QUE_MIDE_2}}</sub></td>
-    <td align="center" width="25%"><b>{{CIFRA_3}}</b><br /><sub>{{QUE_MIDE_3}}</sub></td>
-    <td align="center" width="25%"><b>{{CIFRA_4}}</b><br /><sub>{{QUE_MIDE_4}}</sub></td>
-  </tr>
-</table>
-
----
+- **Unidad 1:** modelo de dominio orientado a objetos y CRUD en memoria desde consola.
+- **Unidad 2:** interfaz JavaFX por capas, inyección de dependencias, JDBC con H2 y venta cabecera–detalle.
+- **Unidad 3:** login con sesión y perfiles, idiomas y temas, comprobante PDF, reportes e instalador con `jpackage`.
 
 ## Módulos principales
 
-| # | Módulo | Qué hace | Estado |
-|:---:|---|---|:---:|
-| 1 | **{{MODULO_1}}** | {{FUNCION_1}} | ⬜ |
-| 2 | **{{MODULO_2}}** | {{FUNCION_2}} | ⬜ |
-| 3 | **{{MODULO_3}}** | {{FUNCION_3}} | ⬜ |
-| 4 | **Seguridad** | Inicio de sesión, roles y permisos | ⬜ |
-
-<sub>⬜ Pendiente &nbsp;·&nbsp; 🟨 En desarrollo &nbsp;·&nbsp; ✅ Terminado</sub>
-
----
+| Módulo | Qué hace | Sesión |
+|---|---|---|
+| Productos, categorías, marcas, unidades | CRUD persistente con validación y búsqueda | S9–S10 |
+| Clientes | CRUD y autocompletado en la venta | S10 |
+| Venta | Carrito, IGV con `BigDecimal`, transacción y control de stock | S11 |
+| Usuarios y acceso | Login con *hash*, sesión y menú por perfil | S13 |
+| Comprobantes | PDF con QR e impresión de ticket | S14 |
+| Reportes | Ventas por fecha, cliente y estado | S14 |
 
 ## Roles y permisos
 
-| Rol | Usuario de prueba | Accede a |
-|---|---|---|
-| **{{ROL_1}}** | `{{USUARIO_PRUEBA_1}}` | {{PERMISOS_1}} |
-| **{{ROL_2}}** | `{{USUARIO_PRUEBA_2}}` | {{PERMISOS_2}} |
-
-> Clave de los usuarios de prueba: `{{CLAVE_DE_PRUEBA}}`. Nunca publiques claves reales ni datos de personas reales.
-
----
+| Rol | Puede |
+|---|---|
+| Root | Todo: productos, clientes, ventas y cierre de sesión. |
+| Administrador | Productos y clientes (no registra ventas). |
+| Reporte | Consulta de clientes. |
 
 ## Arquitectura
 
 ```mermaid
-flowchart LR
-    F["{{CLIENTE}}"] -->|HTTP + JWT| B["{{SERVICIO}}"]
-    F -->|inicio de sesión| K["Keycloak"]
-    B -->|valida el token| K
-    K --> P[("PostgreSQL<br/>de Keycloak")]
-    B --> D[("{{DATOS}}")]
+flowchart TB
+    V["Vista · FXML + CSS"] --> C["Controladores JavaFX"]
+    C --> S["Servicios"]
+    S --> R["Repositorios JDBC"]
+    R --> DB[("H2")]
+    CTX["AppContext (DI)"] -.-> C & S & R
 ```
 
-{{ESTILO_DE_ARQUITECTURA}} con {{TECNOLOGIAS}}, con persistencia en {{BASE_DE_DATOS}}.
+Patrones: Singleton, Factory (`controllerFactory`), Template Method (repositorios), Builder, Strategy (`Consumer`), Observer (propiedades JavaFX).
 
-| Módulo | Responsable | Tipo | Transacción cabecera → detalle |
-|---|---|:---:|---|
-| `{{modulo_1}}` | {{RESPONSABLE_1}} | Transaccional | `{{Cabecera_1}}` → `{{Detalle_1}}` |
-| `{{modulo_2}}` | {{RESPONSABLE_2}} | Transaccional | `{{Cabecera_2}}` → `{{Detalle_2}}` |
-| `{{modulo_3}}` | {{RESPONSABLE_3}} | Transaccional | `{{Cabecera_3}}` → `{{Detalle_3}}` |
-| `{{modulo_maestro}}` | Común | Maestro | `{{Entidad_A}}`, `{{Entidad_B}}` |
+## Cómo usar la guía
 
-<details open>
-<summary><b>Estructura del proyecto</b></summary>
-<br />
+1. Abre el sitio: <https://upeu271.github.io/271poo-corp-mimarket/>.
+2. Crea tu repositorio de equipo (ver [PLANTILLA.md](PLANTILLA.md)) y sigue las guías **S1 → S16** en orden.
+3. Antes de cada clase revisa la **explicación interactiva** de la sesión (`docs/interactivo/`).
+4. Descarga los recursos gráficos desde `docs/recursos/sysventas-recursos.zip` cuando la guía lo indique (S7 y S13).
 
-```text
-.
-|-- .github/workflows/   publica el sitio en GitHub Pages
-|-- docs/
-|   |-- index.md         página principal del curso
-|   |-- silabo_*.md      sílabos del curso
-|   |-- proyecto-sello/  guía, brief, productos U1-U3 y matriz
-|   `-- sesiones/        S1 a S16
-|-- overrides/
-`-- mkdocs.yml
+Para ver el sitio en local:
+
+```bash
+pip install mkdocs mkdocs-material pymdown-extensions
+mkdocs serve
 ```
 
-</details>
+### Requisitos para construir SysVentas
 
-<details>
-<summary><b>Tecnologías</b></summary>
-<br />
+- JDK 21 LTS, IntelliJ IDEA, Scene Builder 21 y Git.
+- Maven descarga el resto: JavaFX 21, Lombok, H2, HikariCP, Hibernate Validator, OpenPDF, entre otras dependencias.
 
-| Capa | Tecnología |
-|---|---|
-| {{CAPA_1}} | {{TECNOLOGIA_1}} |
-| {{CAPA_2}} | {{TECNOLOGIA_2}} |
-| Seguridad | Keycloak 26, con su propia base PostgreSQL 17 |
+## Proyecto final (solución de referencia)
 
-</details>
+[`proyecto/SysVentas`](proyecto/SysVentas) es el sistema completo al terminar S14, el mismo que reconstruyen las guías. Úsalo para comparar tu avance cuando te atasques, no para copiarlo: en la sustentación cada integrante debe explicar y modificar su propio código.
 
----
+Ejecutar desde IntelliJ: abre la carpeta `proyecto/SysVentas`, espera a que Maven descargue las dependencias y ejecuta `pe.edu.upeu.sysventas.App`. Usuario `admin`, clave `admin123`.
 
-## Instalación
-
-### Requisitos previos
-
-- {{REQUISITO_1}}
-- {{REQUISITO_2}}
-
-> Orden de arranque: **base de datos → backend → frontend**.
-
-### 1. Clonar el repositorio
+Desde la terminal (Windows):
 
 ```powershell
-git clone https://github.com/upeu271/271siglacurso-corp-proyecto.git
-cd 271siglacurso-corp-proyecto
+cd proyecto/SysVentas
+.\mvnw.cmd javafx:run
 ```
 
-### 2. Base de datos
-
-<details>
-<summary><b>Ver pasos de la base de datos</b></summary>
-<br />
-
-1. Levanta o conéctate a la base de datos: {{COMO_CONECTARSE}}.
-2. Ejecuta el script `{{RUTA_SCRIPT}}`.
-3. Comprueba: {{COMO_SE_VERIFICA}}.
-
-> ⚠️ Indica aquí si el script borra datos al volver a ejecutarse.
-
-</details>
-
-### 3. Backend
-
-<details>
-<summary><b>Ver pasos del backend</b></summary>
-<br />
-
-```powershell
-cd {{CARPETA_BACKEND}}
-{{COMANDO_BACKEND}}
-```
-
-- Queda disponible en **{{URL_BACKEND}}**.
-
-| Variable de entorno | Uso |
-|---|---|
-| `{{VARIABLE}}` | {{PARA_QUE_SIRVE}} |
-
-</details>
-
-### 4. Frontend
-
-<details>
-<summary><b>Ver pasos del frontend</b></summary>
-<br />
-
-```powershell
-cd {{CARPETA_FRONTEND}}
-{{COMANDO_FRONTEND}}
-```
-
-- Abre **{{URL_FRONTEND}}**.
-
-</details>
-
----
-
-## Capturas del sistema
-
-<!-- Guarda las capturas en docs/assets/ y reemplaza las direcciones de las imágenes. -->
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="https://placehold.co/600x340?text=Captura+1" alt="{{PANTALLA_1}}" width="100%" /><br />
-      <sub><b>{{PANTALLA_1}}</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="https://placehold.co/600x340?text=Captura+2" alt="{{PANTALLA_2}}" width="100%" /><br />
-      <sub><b>{{PANTALLA_2}}</b></sub>
-    </td>
-  </tr>
-</table>
-
-**Video de demostración:** {{ENLACE_VIDEO}}
-
----
+Para el paquete distribuible: `.\mvnw.cmd -DskipTests package` deja el JAR y sus librerías en `target/dist`, y luego `jpackage` como indica la [guía S14](docs/sesiones/S14_Comprobantes_Reportes_Distribucion.md). La base de datos H2 se crea en `~/mimarket` la primera vez que se ejecuta.
 
 ## Entregables
 
-| Entregable | Descripción | Documento |
+| Unidad | Producto | Ficha |
 |---|---|---|
-| Brief técnico | {{DESCRIPCION_BRIEF}} | [Ver documento](docs/proyecto-sello/brief.md) |
-| Producto de la Unidad I | {{DESCRIPCION_U1}} | [Ver documento](docs/proyecto-sello/u1-producto.md) |
-| Producto de la Unidad II | {{DESCRIPCION_U2}} | [Ver documento](docs/proyecto-sello/u2-producto.md) |
-| Producto final (Unidad III) | {{DESCRIPCION_FINAL}} | [Ver documento](docs/proyecto-sello/u3-producto.md) |
+| U1 | Aplicación de consola orientada a objetos con gestión de datos en memoria | [u1-producto](docs/proyecto-sello/u1-producto.md) |
+| U2 | Aplicación de escritorio por capas con interfaz gráfica y persistencia de datos | [u2-producto](docs/proyecto-sello/u2-producto.md) |
+| U3 | Sistema funcional orientado a objetos integrado para un proceso de negocio | [u3-producto](docs/proyecto-sello/u3-producto.md) |
 
----
+## Créditos
 
-## Equipo
-
-### Equipo de desarrollo
-
-<!-- Reemplaza "ghost" por el usuario de GitHub de cada integrante (foto y enlace). -->
-
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="200">
-      <a href="https://github.com/ghost">
-        <img src="https://github.com/ghost.png?size=100" width="90" alt="{{INTEGRANTE_1}}" /><br />
-        <sub><b>{{INTEGRANTE_1}}</b></sub>
-      </a><br />
-      <sub>@{{USUARIO_1}}</sub>
-    </td>
-    <td align="center" width="200">
-      <a href="https://github.com/ghost">
-        <img src="https://github.com/ghost.png?size=100" width="90" alt="{{INTEGRANTE_2}}" /><br />
-        <sub><b>{{INTEGRANTE_2}}</b></sub>
-      </a><br />
-      <sub>@{{USUARIO_2}}</sub>
-    </td>
-    <td align="center" width="200">
-      <a href="https://github.com/ghost">
-        <img src="https://github.com/ghost.png?size=100" width="90" alt="{{INTEGRANTE_3}}" /><br />
-        <sub><b>{{INTEGRANTE_3}}</b></sub>
-      </a><br />
-      <sub>@{{USUARIO_3}}</sub>
-    </td>
-  </tr>
-</table>
-</div>
-
-### Product Owner, patrocinador y stakeholders
-
-| Rol | Nombre | Organización o cargo | Participación |
-|---|---|---|---|
-| **Product Owner** | {{PRODUCT_OWNER}} | {{ORGANIZACION}} | Prioriza las funciones y acepta los entregables |
-| **Patrocinador** | {{PATROCINADOR}} | {{ORGANIZACION}} | Respalda el proyecto y aporta recursos |
-| **Stakeholder: usuario final** | {{USUARIO_FINAL}} | {{ORGANIZACION}} | Usa el sistema y valida que resuelva su necesidad |
-| **Stakeholder: {{OTRO_ROL}}** | {{OTRO_STAKEHOLDER}} | {{ORGANIZACION}} | {{SU_INTERES}} |
-
-<sub>Publica nombres de personas externas solo con su autorización.</sub>
-
----
-
-<p align="center"><sub>¿Vas a crear tu repositorio? Sigue la <a href="PLANTILLA.md">guía de la plantilla</a>.</sub></p>
+Código base: [dmamanipar/POO2026-2-G1](https://github.com/dmamanipar/POO2026-2-G1), rama `dev-Sesion16`, reorganizado y ampliado para el sílabo 2027-1.

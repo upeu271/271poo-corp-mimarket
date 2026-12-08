@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S13 · Acceso, sesión y personalización · POO MiMarket</title>
+  <meta name="description" content="Login con contraseñas hash + sal (SHA-256), sesión activa con SessionManager, menú dinámico por perfil, idiomas y temas guardados como preferencias.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Sesión 13 · <span data-dato="fecha"></span></span>
+      <h1>Acceso, sesión y personalización</h1>
+      <p>SysVentas ahora sabe <strong>quién</strong> está frente a la pantalla (autenticación) y <strong>qué puede hacer</strong> (autorización). Recorre el login hasta el menú por perfil y, en el laboratorio, calcula hashes reales con sal y prueba los perfiles.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del login al menú por perfil</h2>
+      <p class="bajada">La contraseña nunca se guarda: solo su hash con sal. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Flujo de autenticación</title>
+          <desc id="svg-desc">LoginController, UsuarioService con PasswordUtil, base de datos con sal y hash, SessionManager y MainguiController con el menú por perfil.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: hash con sal y perfiles</h2>
+      <p class="bajada">Calcula SHA-256 reales en tu navegador. Observa que la misma clave con otra sal produce otro hash.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" onsubmit="return false">
+          <div class="campo"><label for="clave">Clave</label><input id="clave" type="text" value="admin123"></div>
+          <div class="lab-acciones">
+            <button class="boton primario" type="button" data-guardar>PasswordUtil.hashear (sal nueva)</button>
+          </div>
+          <pre class="lab-salida" data-hash></pre>
+          <div class="campo"><label for="intento">Clave escrita en el login</label><input id="intento" type="password" value="admin123"></div>
+          <div class="lab-acciones"><button class="boton" type="button" data-verificar>verificar(intento, guardado)</button></div>
+          <div data-ver aria-live="polite"></div>
+        </form>
+        <div class="tarjeta">
+          <div class="campo"><label for="perfil">Perfil en sesión</label>
+            <select id="perfil"><option>Root</option><option>Administrador</option><option>Reporte</option></select></div>
+          <h3>Menú construido</h3>
+          <div data-menu></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 13;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 240,
+  "nodos": [
+    {
+      "id": "login",
+      "x": 100,
+      "y": 70,
+      "w": 160,
+      "h": 54,
+      "texto": "LoginController",
+      "sub": "usuario + clave"
+    },
+    {
+      "id": "serv",
+      "x": 320,
+      "y": 70,
+      "w": 170,
+      "h": 54,
+      "texto": "UsuarioService",
+      "sub": "PasswordUtil.verificar"
+    },
+    {
+      "id": "db",
+      "x": 550,
+      "y": 70,
+      "w": 160,
+      "h": 54,
+      "texto": "usuario.clave",
+      "sub": "sal$hash"
+    },
+    {
+      "id": "ses",
+      "x": 320,
+      "y": 190,
+      "w": 170,
+      "h": 54,
+      "texto": "SessionManager",
+      "sub": "Singleton"
+    },
+    {
+      "id": "main",
+      "x": 600,
+      "y": 190,
+      "w": 180,
+      "h": 54,
+      "texto": "MainguiController",
+      "sub": "menú por perfil"
+    },
+    {
+      "id": "pref",
+      "x": 820,
+      "y": 190,
+      "w": 140,
+      "h": 54,
+      "texto": "Preferences",
+      "sub": "tema + idioma"
+    }
+  ],
+  "flechas": [
+    [
+      "login",
+      "serv",
+      "ida"
+    ],
+    [
+      "serv",
+      "db",
+      "ida"
+    ],
+    [
+      "serv",
+      "ses",
+      "ida"
+    ],
+    [
+      "ses",
+      "main",
+      "ida"
+    ],
+    [
+      "main",
+      "pref",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Autenticación y autorización",
+    "activos": [
+      "login",
+      "main"
+    ],
+    "html": "<p><strong>Autenticación<\/strong>: ¿quién eres? → login. <strong>Autorización<\/strong>: ¿qué puedes hacer? → menú según perfil (Root, Administrador, Reporte).<\/p>"
+  },
+  {
+    "titulo": "Nunca en texto plano",
+    "activos": [
+      "db"
+    ],
+    "html": "<pre><code>guardar(&quot;admin123&quot;)\n  sal   = 16 bytes aleatorios\n  hash  = SHA-256(sal + &quot;admin123&quot;)\n  en BD = sal + &quot;$&quot; + hash<\/code><\/pre><p>Si alguien roba la base de datos, no obtiene las contraseñas. La <strong>sal<\/strong> hace que dos usuarios con la misma clave tengan hashes distintos.<\/p>"
+  },
+  {
+    "titulo": "Verificar sin descifrar",
+    "activos": [
+      "login",
+      "serv",
+      "db"
+    ],
+    "html": "<p>El hash no se \"descifra\": se <strong>recalcula<\/strong> SHA-256(sal + clave escrita) y se compara con el guardado, en tiempo constante (<code>MessageDigest.isEqual<\/code>).<\/p><p>El mensaje de error es neutro: <em>\"Usuario o clave incorrectos\"<\/em>, sin revelar cuál falló.<\/p>"
+  },
+  {
+    "titulo": "La sesión activa",
+    "activos": [
+      "serv",
+      "ses"
+    ],
+    "html": "<pre><code>SessionManager sesion = SessionManager.getInstance();\nsesion.setUserId(usu.getIdUsuario());\nsesion.setUserName(usu.getUsuario());\nsesion.setUserPerfil(usu.getIdPerfil().getNombre());<\/code><\/pre><p>Cada venta se registra con <code>SessionManager.getInstance().getUserId()<\/code>: queda asociada a quien la hizo.<\/p>"
+  },
+  {
+    "titulo": "Menú dinámico por perfil",
+    "activos": [
+      "ses",
+      "main"
+    ],
+    "html": "<table class=\"tabla-lab\"><tr><th>Perfil<\/th><th>Producto<\/th><th>Clientes<\/th><th>Venta<\/th><\/tr><tr><td>Root<\/td><td>✅<\/td><td>✅<\/td><td>✅<\/td><\/tr><tr><td>Administrador<\/td><td>✅<\/td><td>✅<\/td><td>❌<\/td><\/tr><tr><td>Reporte<\/td><td>❌<\/td><td>✅<\/td><td>❌<\/td><\/tr><\/table>"
+  },
+  {
+    "titulo": "Idioma y tema que se recuerdan",
+    "activos": [
+      "main",
+      "pref"
+    ],
+    "html": "<pre><code>Preferences userPrefs = Preferences.userRoot();\nuserPrefs.put(&quot;IDIOMAX&quot;, &quot;en&quot;);      // también ESTILOX para el tema\n\n// UtilsX: lee /i18n/idiomas-XX.properties desde el classpath (UTF-8)\nString ruta = &quot;/i18n/idiomas-&quot; + idioma + &quot;.properties&quot;;\nInputStream in = getClass().getResourceAsStream(ruta);<\/code><\/pre><p>Los textos salen de <code>idiomas-es/en/fr.properties<\/code>; el tema es una hoja CSS. Leer desde el <em>classpath<\/em> hace que funcione también dentro del instalador.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Qué se guarda en la columna <code>usuario.clave<\/code>?",
+    "opciones": [
+      "La contraseña cifrada con AES",
+      "La sal y el hash SHA-256 de sal + contraseña",
+      "La contraseña en texto plano"
+    ],
+    "correcta": 1,
+    "explicacion": "Formato sal$hash; la contraseña nunca se almacena."
+  },
+  {
+    "texto": "¿Para qué sirve la sal?",
+    "opciones": [
+      "Para que el hash sea más corto",
+      "Para que claves iguales den hashes distintos y frustrar tablas precalculadas",
+      "Para descifrar el hash"
+    ],
+    "correcta": 1,
+    "explicacion": "Cada usuario tiene su propia sal aleatoria."
+  },
+  {
+    "texto": "¿Cómo se verifica la contraseña en el login?",
+    "opciones": [
+      "Se descifra el hash",
+      "Se recalcula el hash con la sal guardada y se compara",
+      "Se compara texto plano"
+    ],
+    "correcta": 1,
+    "explicacion": "Un hash es de una sola vía."
+  },
+  {
+    "texto": "¿Por qué el mensaje de error es \"Usuario o clave incorrectos\"?",
+    "opciones": [
+      "Por brevedad",
+      "Para no revelar si el usuario existe",
+      "Porque no se sabe qué falló"
+    ],
+    "correcta": 1,
+    "explicacion": "Revelar cuál falló ayuda a un atacante a enumerar usuarios."
+  },
+  {
+    "texto": "¿Cómo sabe la venta qué usuario la registró?",
+    "opciones": [
+      "Se pide el nombre en cada venta",
+      "Con el id del <code>SessionManager<\/code>",
+      "Por la IP"
+    ],
+    "correcta": 1,
+    "explicacion": "La sesión activa asocia las operaciones al usuario autenticado."
+  },
+  {
+    "texto": "Para contraseñas en producción se recomiendan…",
+    "opciones": [
+      "MD5",
+      "Algoritmos lentos a propósito: bcrypt, scrypt, Argon2",
+      "Base64"
+    ],
+    "correcta": 1,
+    "explicacion": "SHA-256 es rápido; en la guía lo usamos para entender la idea sin dependencias."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var guardado = null;
+    function b64(buf) { var s = ''; new Uint8Array(buf).forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
+    function sha(salB64, clave) {
+      var sal = Uint8Array.from(atob(salB64), function (c) { return c.charCodeAt(0); });
+      var txt = new TextEncoder().encode(clave);
+      var todo = new Uint8Array(sal.length + txt.length); todo.set(sal); todo.set(txt, sal.length);
+      return crypto.subtle.digest('SHA-256', todo).then(b64);
+    }
+    var hayCrypto = window.crypto && crypto.subtle;
+    document.querySelector('[data-guardar]').addEventListener('click', function () {
+      if (!hayCrypto) { document.querySelector('[data-hash]').textContent = 'Tu navegador no permite crypto.subtle aquí (abre la página desde https o localhost).'; return; }
+      var sal = b64(crypto.getRandomValues(new Uint8Array(16)));
+      sha(sal, document.getElementById('clave').value).then(function (h) {
+        guardado = sal + '$' + h;
+        document.querySelector('[data-hash]').textContent = 'sal  = ' + sal + '\nhash = ' + h + '\nen BD: ' + guardado;
+      });
+    });
+    document.querySelector('[data-verificar]').addEventListener('click', function () {
+      var box = document.querySelector('[data-ver]');
+      if (!guardado) { box.innerHTML = '<div class="estado aviso"><div><strong>Primero genera el hash</strong></div></div>'; return; }
+      var partes = guardado.split('$');
+      sha(partes[0], document.getElementById('intento').value).then(function (h) {
+        box.innerHTML = h === partes[1]
+          ? '<div class="estado ok"><span class="icono">✅</span><div><strong>Acceso concedido</strong>El hash recalculado coincide.</div></div>'
+          : '<div class="estado error"><span class="icono">⛔</span><div><strong>Usuario o clave incorrectos</strong>Mensaje neutro: no revela qué falló.</div></div>';
+      });
+    });
+    var ACC = { Root: ['Producto', 'Clientes', 'Venta', 'Cerrar sesión'], Administrador: ['Producto', 'Clientes', 'Cerrar sesión'], Reporte: ['Clientes', 'Cerrar sesión'] };
+    var TODOS = ['Producto', 'Clientes', 'Venta', 'Cerrar sesión'];
+    function menu() {
+      var p = document.getElementById('perfil').value;
+      document.querySelector('[data-menu]').innerHTML = '<ul class="capas">' + TODOS.map(function (m) { return '<li class="' + (ACC[p].indexOf(m) >= 0 ? 'usada' : '') + '">' + m + '</li>'; }).join('') + '</ul><p class="estado-semana">Los ítems punteados no se agregan al MenuBar.</p>';
+    }
+    document.getElementById('perfil').addEventListener('change', menu);
+    menu();
+
+  })();
+  </script>
+</body>
+</html>

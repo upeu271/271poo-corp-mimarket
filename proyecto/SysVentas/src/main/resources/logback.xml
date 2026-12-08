@@ -1,0 +1,16 @@
+<configuration>
+    <!-- Muestra los mensajes en consola con hora, nivel y clase -->
+    <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %logger{20} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Nuestro código: INFO. Librerías (Hikari, H2): solo advertencias -->
+    <logger name="pe.edu.upeu.sysventas" level="INFO"/>
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+
+    <root level="WARN">
+        <appender-ref ref="CONSOLA"/>
+    </root>
+</configuration>

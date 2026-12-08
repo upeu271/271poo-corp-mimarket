@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S2 · Clases, objetos y encapsulamiento · POO MiMarket</title>
+  <meta name="description" content="Clase, objeto, constructores, this, static, referencias en memoria y encapsulamiento con invariantes en Producto y Categoria.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Sesión 2 · <span data-dato="fecha"></span></span>
+      <h1>Clases, objetos y encapsulamiento</h1>
+      <p>Una <strong>clase</strong> es el molde y un <strong>objeto</strong> es cada producto real del minimarket. Recorre qué pasa en memoria al hacer <code>new Producto(...)</code> y, en el laboratorio, intenta romper los <strong>invariantes</strong> de un producto.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Qué pasa en memoria con new</h2>
+      <p class="bajada">A la izquierda está el <em>stack</em> (variables locales) y a la derecha el <em>heap</em> (objetos). Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Stack y heap</title>
+          <desc id="svg-desc">Variables leche y otra en el stack apuntan a objetos Producto y Categoria en el heap; el contador static vive en la clase.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: intenta romper el invariante</h2>
+      <p class="bajada">Crea un producto y opera sobre él. La lógica es la misma de la clase <code>Producto</code> de la guía.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" onsubmit="return false">
+          <div class="fila">
+            <div class="campo"><label for="nom">Nombre</label><input id="nom" type="text" value="Leche Gloria 1 L"></div>
+            <div class="campo"><label for="pu">Precio (pu)</label><input id="pu" type="number" step="0.1" value="4.50"></div>
+            <div class="campo"><label for="st">Stock</label><input id="st" type="number" value="24"></div>
+          </div>
+          <div class="lab-acciones"><button class="boton primario" type="button" data-crear>new Producto(...)</button></div>
+          <div class="fila">
+            <div class="campo"><label for="cant">Cantidad</label><input id="cant" type="number" value="2"></div>
+          </div>
+          <div class="lab-acciones">
+            <button class="boton" type="button" data-op="disminuir">disminuirStock(cant)</button>
+            <button class="boton" type="button" data-op="aumentar">aumentarStock(cant)</button>
+            <button class="boton" type="button" data-op="setPu">setPu(-1.0)</button>
+          </div>
+        </form>
+        <div class="tarjeta">
+          <h3>Consola</h3>
+          <pre class="lab-salida" data-salida></pre>
+          <p class="estado-semana">Productos creados (<code>static</code>): <strong data-contador>0</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 2;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 260,
+  "nodos": [
+    {
+      "id": "leche",
+      "x": 120,
+      "y": 70,
+      "w": 170,
+      "h": 52,
+      "texto": "leche",
+      "sub": "variable (stack)"
+    },
+    {
+      "id": "otra",
+      "x": 120,
+      "y": 190,
+      "w": 170,
+      "h": 52,
+      "texto": "otra",
+      "sub": "variable (stack)"
+    },
+    {
+      "id": "prod",
+      "x": 450,
+      "y": 70,
+      "w": 210,
+      "h": 60,
+      "texto": "Producto",
+      "sub": "nombre, pu, stock (heap)"
+    },
+    {
+      "id": "cat",
+      "x": 450,
+      "y": 190,
+      "w": 210,
+      "h": 52,
+      "texto": "Categoria",
+      "sub": "\"Lácteos\" (heap)"
+    },
+    {
+      "id": "clase",
+      "x": 770,
+      "y": 70,
+      "w": 190,
+      "h": 60,
+      "texto": "clase Producto",
+      "sub": "contadorCreados (static)"
+    }
+  ],
+  "flechas": [
+    [
+      "leche",
+      "prod",
+      "ida"
+    ],
+    [
+      "otra",
+      "prod",
+      "ida"
+    ],
+    [
+      "prod",
+      "cat",
+      "ida"
+    ],
+    [
+      "prod",
+      "clase",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Clase = molde; objeto = instancia",
+    "activos": [
+      "clase"
+    ],
+    "html": "<p>La clase <code>Producto<\/code> define <strong>estado<\/strong> (atributos) y <strong>comportamiento<\/strong> (métodos). Cada <code>new<\/code> crea un objeto distinto con su propio estado.<\/p><pre><code>Producto leche = new Producto(1L, &quot;Leche Gloria 1 L&quot;, 4.50, 24.0, lacteos);<\/code><\/pre>"
+  },
+  {
+    "titulo": "La variable guarda una referencia",
+    "activos": [
+      "leche",
+      "prod"
+    ],
+    "html": "<p><code>leche<\/code> vive en el <strong>stack<\/strong> y solo contiene la <em>dirección<\/em> del objeto, que vive en el <strong>heap<\/strong>.<\/p>"
+  },
+  {
+    "titulo": "Asociación con Categoria",
+    "activos": [
+      "prod",
+      "cat"
+    ],
+    "html": "<p>El producto <strong>conoce<\/strong> a su categoría mediante otra referencia: <code>private Categoria idCategoria;<\/code>. Es una <em>asociación<\/em>.<\/p>"
+  },
+  {
+    "titulo": "Dos variables, un mismo objeto",
+    "activos": [
+      "leche",
+      "otra",
+      "prod"
+    ],
+    "html": "<p>Con <code>Producto otra = leche;<\/code> no se copia el objeto: ahora hay <strong>dos referencias al mismo<\/strong>. Si haces <code>otra.disminuirStock(2)<\/code>, <code>leche.getStock()<\/code> también devuelve 22.<\/p><p><code>==<\/code> compara referencias; <code>equals<\/code> compara contenido (lo verás en S3).<\/p>"
+  },
+  {
+    "titulo": "Miembros static: de la clase, no del objeto",
+    "activos": [
+      "clase"
+    ],
+    "html": "<p><code>contadorCreados<\/code> es <code>static<\/code>: existe una sola copia compartida por todos los productos. Se lee con <code>Producto.getContadorCreados()<\/code>.<\/p><pre><code>private static int contadorCreados = 0;\npublic Producto() { contadorCreados++; }<\/code><\/pre>"
+  },
+  {
+    "titulo": "Encapsulamiento: atributos privados + invariantes",
+    "activos": [
+      "prod"
+    ],
+    "html": "<p>Los atributos son <code>private<\/code>. La única forma de cambiarlos es por métodos que <strong>validan<\/strong>:<\/p><pre><code>public void setPu(Double pu) {\n    if (pu == null || pu &lt; 0) throw new IllegalArgumentException(&quot;Precio inválido: &quot; + pu);\n    this.pu = pu;\n}<\/code><\/pre><p>Un <strong>invariante<\/strong> es una regla que siempre se cumple: precio y stock nunca negativos.<\/p>"
+  },
+  {
+    "titulo": "null y el recolector de basura",
+    "activos": [
+      "leche",
+      "otra"
+    ],
+    "html": "<p>Si <code>leche = null<\/code> y <code>otra = null<\/code>, nadie apunta al objeto: el <strong>recolector de basura<\/strong> lo libera. Llamar un método sobre <code>null<\/code> produce <code>NullPointerException<\/code>.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Dónde vive el objeto creado con <code>new Producto(...)<\/code>?",
+    "opciones": [
+      "En el stack",
+      "En el heap",
+      "En el archivo <code>.class<\/code>"
+    ],
+    "correcta": 1,
+    "explicacion": "Los objetos se crean en el heap; las variables locales (referencias) están en el stack."
+  },
+  {
+    "texto": "<code>Producto otra = leche; otra.disminuirStock(2);<\/code> ¿Qué devuelve <code>leche.getStock()<\/code> si era 24?",
+    "opciones": [
+      "24",
+      "22",
+      "Error de compilación"
+    ],
+    "correcta": 1,
+    "explicacion": "Ambas variables apuntan al mismo objeto; no se hizo ninguna copia."
+  },
+  {
+    "texto": "¿Por qué <code>setPu<\/code> lanza una excepción con un precio negativo?",
+    "opciones": [
+      "Para proteger el invariante del objeto",
+      "Porque Java no admite negativos",
+      "Para ahorrar memoria"
+    ],
+    "correcta": 0,
+    "explicacion": "El objeto nunca debe quedar en un estado inválido: eso es encapsulamiento con diseño por contrato."
+  },
+  {
+    "texto": "¿Qué significa que <code>contadorCreados<\/code> sea <code>static<\/code>?",
+    "opciones": [
+      "Que no puede cambiar",
+      "Que hay una sola copia compartida por la clase",
+      "Que es privado"
+    ],
+    "correcta": 1,
+    "explicacion": "<code>static<\/code> = miembro de clase. Para algo que no cambia se usa <code>final<\/code>."
+  },
+  {
+    "texto": "En el segundo constructor, ¿qué hace <code>this()<\/code>?",
+    "opciones": [
+      "Crea otro objeto",
+      "Llama al constructor sin parámetros de la misma clase",
+      "Devuelve el objeto actual"
+    ],
+    "correcta": 1,
+    "explicacion": "Encadenar constructores evita repetir código (aquí, incrementar el contador)."
+  },
+  {
+    "texto": "¿Qué ocurre al invocar un método sobre una referencia <code>null<\/code>?",
+    "opciones": [
+      "Devuelve 0",
+      "NullPointerException",
+      "El recolector crea el objeto"
+    ],
+    "correcta": 1,
+    "explicacion": "No hay objeto al que enviar el mensaje; la JVM lanza NullPointerException."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var salida = document.querySelector('[data-salida]');
+    var contador = 0, p = null;
+    function log(t) { salida.textContent += t + '\n'; salida.scrollTop = 1e9; }
+    function fmt(x) { return Number(x).toFixed(1); }
+    document.querySelector('[data-crear]').addEventListener('click', function () {
+      var nom = document.getElementById('nom').value;
+      var pu = parseFloat(document.getElementById('pu').value), st = parseFloat(document.getElementById('st').value);
+      contador++;
+      document.querySelector('[data-contador]').textContent = contador;
+      if (isNaN(pu) || pu < 0) { log('Exception: IllegalArgumentException: Precio inválido: ' + (isNaN(pu) ? 'null' : pu)); p = null; return; }
+      if (isNaN(st) || st < 0) { log('Exception: IllegalArgumentException: Stock inválido: ' + (isNaN(st) ? 'null' : st)); p = null; return; }
+      p = { nombre: nom, pu: pu, stock: st };
+      log('Producto{nombre=\'' + nom + '\', pu=' + pu + ', stock=' + fmt(st) + '}');
+      log('valorInventario() = ' + (pu * st).toFixed(2));
+    });
+    document.querySelectorAll('[data-op]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!p) { log('Exception: NullPointerException: primero crea el producto'); return; }
+        var c = parseFloat(document.getElementById('cant').value);
+        var op = b.getAttribute('data-op');
+        if (op === 'setPu') { log('setPu(-1.0) -> IllegalArgumentException: Precio inválido: -1.0  (pu sigue en ' + p.pu + ')'); return; }
+        if (isNaN(c) || c <= 0) { log(op + 'Stock(' + c + ') -> IllegalArgumentException: Cantidad inválida'); return; }
+        if (op === 'disminuir') {
+          if (c > p.stock) { log('disminuirStock(' + c + ') -> IllegalStateException: No hay stock suficiente de ' + p.nombre); return; }
+          p.stock -= c;
+        } else { p.stock += c; }
+        log(op + 'Stock(' + c + ') -> stock = ' + fmt(p.stock));
+      });
+    });
+
+  })();
+  </script>
+</body>
+</html>

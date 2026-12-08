@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S8 · Capas, inyección de dependencias y componentes · POO MiMarket</title>
+  <meta name="description" content="Capas, inyección de dependencias por constructor, contenedor AppContext (Singleton), setControllerFactory y componente genérico TableViewHelper.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Sesión 8 · <span data-dato="fecha"></span></span>
+      <h1>Capas, inyección de dependencias y componentes</h1>
+      <p>El controlador ya no hace <code>new</code> de sus servicios: los <strong>recibe</strong>. Un contenedor, <code>AppContext</code>, crea todos los objetos una vez y los entrega a quien los pida. Recorre cómo se arma el grafo de objetos y, en el laboratorio, mira qué falla sin contenedor.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Cómo nace un controlador con sus dependencias</h2>
+      <p class="bajada">Las flechas indican quién recibe a quién por su constructor. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Grafo de objetos de AppContext</title>
+          <desc id="svg-desc">AppContext registra repositorios, servicios y controladores; FXMLLoader pide el controlador a AppContext mediante setControllerFactory.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: ¿quién crea los objetos?</h2>
+      <p class="bajada">Abre dos pantallas con y sin contenedor y compara cuántas instancias del repositorio se crean, y qué pasa si olvidas <code>setControllerFactory</code>.</p>
+      <div class="rejilla-2">
+        <form class="tarjeta" onsubmit="return false">
+          <fieldset class="campo">
+            <legend>Estrategia</legend>
+            <div class="opciones">
+              <label><input type="radio" name="modo" value="new" checked> new dentro de cada controlador</label>
+              <label><input type="radio" name="modo" value="di"> AppContext + inyección por constructor</label>
+            </div>
+          </fieldset>
+          <fieldset class="campo">
+            <legend>FXMLLoader</legend>
+            <div class="opciones">
+              <label><input type="checkbox" name="factory" checked> loader.setControllerFactory(AppContext.getInstance()::getBean)</label>
+            </div>
+          </fieldset>
+          <div class="lab-acciones">
+            <button class="boton primario" type="button" data-abrir="Producto">Abrir pantalla Producto</button>
+            <button class="boton" type="button" data-abrir="Venta">Abrir pantalla Venta</button>
+            <button class="boton" type="button" data-reset>Reiniciar</button>
+          </div>
+        </form>
+        <div class="tarjeta">
+          <h3>Objetos en memoria</h3>
+          <pre class="lab-salida" data-salida></pre>
+          <div data-estado></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 8;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 260,
+  "nodos": [
+    {
+      "id": "fx",
+      "x": 110,
+      "y": 60,
+      "w": 170,
+      "h": 54,
+      "texto": "FXMLLoader",
+      "sub": "setControllerFactory"
+    },
+    {
+      "id": "ctx",
+      "x": 110,
+      "y": 190,
+      "w": 170,
+      "h": 54,
+      "texto": "AppContext",
+      "sub": "Singleton · getBean"
+    },
+    {
+      "id": "ctrl",
+      "x": 360,
+      "y": 60,
+      "w": 180,
+      "h": 54,
+      "texto": "ProductoController",
+      "sub": "constructor(servicios)"
+    },
+    {
+      "id": "serv",
+      "x": 600,
+      "y": 60,
+      "w": 170,
+      "h": 54,
+      "texto": "ProductoServiceImp",
+      "sub": "constructor(repo)"
+    },
+    {
+      "id": "repo",
+      "x": 810,
+      "y": 60,
+      "w": 150,
+      "h": 54,
+      "texto": "ProductoRepository"
+    },
+    {
+      "id": "helper",
+      "x": 480,
+      "y": 190,
+      "w": 190,
+      "h": 54,
+      "texto": "TableViewHelper<T>",
+      "sub": "ColumnInfo + Consumer"
+    }
+  ],
+  "flechas": [
+    [
+      "fx",
+      "ctx",
+      "ida"
+    ],
+    [
+      "ctx",
+      "ctrl",
+      "ida"
+    ],
+    [
+      "ctrl",
+      "serv",
+      "ida"
+    ],
+    [
+      "serv",
+      "repo",
+      "ida"
+    ],
+    [
+      "ctrl",
+      "helper",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "El problema: new por todas partes",
+    "activos": [
+      "ctrl",
+      "serv"
+    ],
+    "html": "<pre><code>public class ProductoController {\n    private ProductoService ps = new ProductoServiceImp(new ProductoRepository());\n}<\/code><\/pre><p>El controlador queda <strong>acoplado<\/strong> a implementaciones concretas, y cada pantalla crea su propia copia del repositorio.<\/p>"
+  },
+  {
+    "titulo": "Inyección por constructor",
+    "activos": [
+      "ctrl",
+      "serv",
+      "repo"
+    ],
+    "html": "<pre><code>public ProductoController(IProductoService ps, ICategoriaService cs,\n                          IMarcaService ms, IUnidadMedidaService us) {\n    this.ps = ps; this.cs = cs; this.ms = ms; this.us = us;\n}<\/code><\/pre><p>Depende de <strong>interfaces<\/strong> (inversión de dependencias, la D de SOLID). Quien lo crea decide qué implementación entregar.<\/p>"
+  },
+  {
+    "titulo": "AppContext: Singleton y registro",
+    "activos": [
+      "ctx"
+    ],
+    "html": "<pre><code>public static synchronized AppContext getInstance() {\n    if (instancia == null) instancia = new AppContext();\n    return instancia;\n}\nprivate AppContext() {\n    registrarRepositorios();\n    registrarServicios();\n    registrarControladores();\n}<\/code><\/pre>"
+  },
+  {
+    "titulo": "El contenedor arma el grafo en orden",
+    "activos": [
+      "ctx",
+      "repo",
+      "serv",
+      "ctrl"
+    ],
+    "html": "<p>Primero los repositorios, luego los servicios (que reciben repositorios) y al final los controladores (que reciben servicios). Cada objeto existe <strong>una sola vez<\/strong>.<\/p>"
+  },
+  {
+    "titulo": "setControllerFactory: JavaFX le pide al contenedor",
+    "activos": [
+      "fx",
+      "ctx",
+      "ctrl"
+    ],
+    "html": "<pre><code>FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));\nloader.setControllerFactory(AppContext.getInstance()::getBean);<\/code><\/pre><p>Sin esto, FXMLLoader intentaría <code>new ProductoController()<\/code> y fallaría, porque ya no hay constructor vacío.<\/p>"
+  },
+  {
+    "titulo": "Componente genérico con Strategy",
+    "activos": [
+      "ctrl",
+      "helper"
+    ],
+    "html": "<pre><code>tableViewHelper.addColumnsInOrderWithSize(tableView, columns,\n        this::editForm,            // Consumer&lt;Producto&gt;\n        this::eliminar);           // Consumer&lt;Producto&gt;<\/code><\/pre><p>El helper no sabe qué hacer al editar o eliminar: se lo pasas como <code>Consumer&lt;T&gt;<\/code>. Sirve para cualquier entidad.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Qué es la inyección de dependencias por constructor?",
+    "opciones": [
+      "El objeto crea sus dependencias con new",
+      "El objeto recibe sus dependencias como parámetros del constructor",
+      "Usar variables static"
+    ],
+    "correcta": 1,
+    "explicacion": "Quien construye el objeto decide qué implementación entregarle."
+  },
+  {
+    "texto": "¿Por qué el controlador declara <code>IProductoService<\/code> y no <code>ProductoServiceImp<\/code>?",
+    "opciones": [
+      "Por estilo",
+      "Para depender de abstracciones (inversión de dependencias)",
+      "Porque las clases no pueden ser atributos"
+    ],
+    "correcta": 1,
+    "explicacion": "Así se puede cambiar la implementación (por ejemplo, de memoria a JDBC) sin tocar el controlador."
+  },
+  {
+    "texto": "¿Qué garantiza el patrón Singleton en <code>AppContext<\/code>?",
+    "opciones": [
+      "Que sea inmutable",
+      "Una única instancia global",
+      "Que sea thread-safe por sí solo"
+    ],
+    "correcta": 1,
+    "explicacion": "Constructor privado + instancia static + getInstance()."
+  },
+  {
+    "texto": "¿Qué hace <code>setControllerFactory(AppContext.getInstance()::getBean)<\/code>?",
+    "opciones": [
+      "Registra un evento",
+      "Le indica a FXMLLoader que pida los controladores al contenedor",
+      "Carga el CSS"
+    ],
+    "correcta": 1,
+    "explicacion": "Es el punto donde JavaFX se integra con nuestra DI."
+  },
+  {
+    "texto": "En <code>TableViewHelper<\/code>, ¿qué papel cumple el <code>Consumer&lt;T&gt;<\/code> de editar?",
+    "opciones": [
+      "Strategy: comportamiento que se pasa como parámetro",
+      "Singleton",
+      "Builder"
+    ],
+    "correcta": 0,
+    "explicacion": "El componente es genérico; cada pantalla decide la acción."
+  },
+  {
+    "texto": "¿En qué orden registra objetos el contenedor?",
+    "opciones": [
+      "Controladores → servicios → repositorios",
+      "Repositorios → servicios → controladores",
+      "No importa"
+    ],
+    "correcta": 1,
+    "explicacion": "Cada capa necesita que la inferior ya exista para recibirla en su constructor."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var instancias, log;
+    function reset() { instancias = { ProductoRepository: 0, ProductoServiceImp: 0 }; log = []; pintar(); document.querySelector('[data-estado]').innerHTML = ''; }
+    function pintar() {
+      document.querySelector('[data-salida]').textContent = log.join('\n') + (log.length ? '\n\n' : '') +
+        'ProductoRepository: ' + instancias.ProductoRepository + ' instancia(s)\nProductoServiceImp: ' + instancias.ProductoServiceImp + ' instancia(s)';
+    }
+    document.querySelectorAll('[data-abrir]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var modo = document.querySelector('input[name="modo"]:checked').value;
+        var factory = document.querySelector('input[name="factory"]').checked;
+        var pant = b.getAttribute('data-abrir');
+        var est = document.querySelector('[data-estado]');
+        if (modo === 'di') {
+          if (!factory) {
+            log.push('FXMLLoader: new ' + pant + 'Controller() …');
+            est.innerHTML = '<div class="estado error"><span class="icono">⛔</span><div><strong>NoSuchMethodException: ' + pant + 'Controller.&lt;init&gt;()</strong>El controlador ya no tiene constructor vacío. Activa setControllerFactory.</div></div>';
+            pintar(); return;
+          }
+          if (instancias.ProductoRepository === 0) { instancias.ProductoRepository = 1; instancias.ProductoServiceImp = 1; log.push('AppContext.getInstance(): registra repositorios, servicios y controladores (una vez)'); }
+          log.push('getBean(' + pant + 'Controller.class) → reutiliza ProductoServiceImp#1');
+          est.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>Un solo grafo compartido</strong>Todas las pantallas usan las mismas instancias.</div></div>';
+        } else {
+          instancias.ProductoRepository++; instancias.ProductoServiceImp++;
+          log.push(pant + 'Controller: new ProductoServiceImp(new ProductoRepository()) #' + instancias.ProductoServiceImp);
+          est.innerHTML = instancias.ProductoRepository > 1
+            ? '<div class="estado aviso"><span class="icono">⚠</span><div><strong>Copias duplicadas</strong>Cada pantalla tiene su propio repositorio: con datos en memoria, lo que registras en una no aparece en la otra.</div></div>' : '';
+        }
+        pintar();
+      });
+    });
+    document.querySelector('[data-reset]').addEventListener('click', reset);
+    reset();
+
+  })();
+  </script>
+</body>
+</html>

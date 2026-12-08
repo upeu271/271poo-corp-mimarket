@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S16 · Continuación de la evaluación · POO MiMarket</title>
+  <meta name="description" content="Cierre del curso: sustentaciones pendientes, entrega de la versión final con instalador y reflexión técnica individual.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Sesión 16 · <span data-dato="fecha"></span></span>
+      <h1>Continuación de la evaluación y cierre</h1>
+      <p>Última sesión: se completan las sustentaciones pendientes y se entrega la <strong>versión final</strong>. Usa el recorrido como lista de entrega y el laboratorio para verificar que no falta nada.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del código al producto entregado</h2>
+      <p class="bajada">Cada caja es una evidencia que debe estar en tu repositorio. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Entregables finales</title>
+          <desc id="svg-desc">Repositorio con tag, instalador, manual de usuario, documentación MkDocs y reflexión individual.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: lista de verificación de la entrega</h2>
+      <p class="bajada">Marca lo que ya tienes. Se guarda en este navegador.</p>
+      <div class="tarjeta">
+        <div class="opciones" data-check></div>
+        <div data-resumen aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 16;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 140,
+  "nodos": [
+    {
+      "id": "repo",
+      "x": 106,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "Repositorio",
+      "sub": "tag v1.0"
+    },
+    {
+      "id": "inst",
+      "x": 278,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "Instalador",
+      "sub": "jpackage"
+    },
+    {
+      "id": "man",
+      "x": 450,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "Manual",
+      "sub": "de usuario"
+    },
+    {
+      "id": "docs",
+      "x": 622,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "MkDocs",
+      "sub": "publicado"
+    },
+    {
+      "id": "refl",
+      "x": 794,
+      "y": 70,
+      "w": 140,
+      "h": 56,
+      "texto": "Reflexión",
+      "sub": "individual"
+    }
+  ],
+  "flechas": [
+    [
+      "repo",
+      "inst",
+      "ida"
+    ],
+    [
+      "inst",
+      "man",
+      "ida"
+    ],
+    [
+      "man",
+      "docs",
+      "ida"
+    ],
+    [
+      "docs",
+      "refl",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Repositorio final",
+    "activos": [
+      "repo"
+    ],
+    "html": "<p>Rama <code>main<\/code> estable, <em>tag<\/em> <code>v1.0<\/code>, README con capturas, <em>topics<\/em> académicos y sin archivos de la BD ni <code>target/<\/code> versionados.<\/p>"
+  },
+  {
+    "titulo": "Instalador o app-image",
+    "activos": [
+      "inst"
+    ],
+    "html": "<p>Probado en una computadora <strong>sin<\/strong> Java ni IntelliJ. La BD se crea en la carpeta del usuario al primer arranque.<\/p>"
+  },
+  {
+    "titulo": "Manual de usuario",
+    "activos": [
+      "man"
+    ],
+    "html": "<p>Cómo instalar, iniciar sesión, registrar una venta, anularla, emitir el comprobante y consultar reportes, con capturas.<\/p>"
+  },
+  {
+    "titulo": "Documentación técnica",
+    "activos": [
+      "docs"
+    ],
+    "html": "<p>Sitio MkDocs con arquitectura, modelo de datos, decisiones de diseño y aporte de cada integrante.<\/p>"
+  },
+  {
+    "titulo": "Reflexión técnica individual",
+    "activos": [
+      "refl"
+    ],
+    "html": "<p>Qué aprendiste de POO, qué refactorizarías, qué patrón te resultó más útil y cómo tu trabajo sirvió al negocio beneficiario.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "¿Dónde debe probarse el instalador?",
+    "opciones": [
+      "Solo en tu PC de desarrollo",
+      "En una PC sin Java ni IDE",
+      "No hace falta probarlo"
+    ],
+    "correcta": 1,
+    "explicacion": "Así compruebas que el JRE incluido y las rutas funcionan."
+  },
+  {
+    "texto": "¿Qué NO debe versionarse en Git?",
+    "opciones": [
+      "El código fuente",
+      "La carpeta <code>target/<\/code> y la base de datos local",
+      "El README"
+    ],
+    "correcta": 1,
+    "explicacion": "Son artefactos generados y datos locales."
+  },
+  {
+    "texto": "¿Para qué sirve un tag <code>v1.0<\/code>?",
+    "opciones": [
+      "Para borrar ramas",
+      "Para marcar la versión entregada",
+      "Para compilar"
+    ],
+    "correcta": 1,
+    "explicacion": "Identifica exactamente qué código se evaluó."
+  },
+  {
+    "texto": "¿Qué demuestra mejor el aporte individual?",
+    "opciones": [
+      "Decirlo en la exposición",
+      "Commits propios y modificar en vivo el código que escribiste",
+      "El nombre en la portada"
+    ],
+    "correcta": 1,
+    "explicacion": "Evidencia verificable."
+  },
+  {
+    "texto": "La competencia general del curso (10 %) es…",
+    "opciones": [
+      "Trabajo en equipo",
+      "Carácter y aprendizaje autónomo",
+      "Liderazgo"
+    ],
+    "correcta": 1,
+    "explicacion": "Constancia, honestidad y proactividad en el aprendizaje."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var ITEMS = ['main estable con tag v1.0', 'README con capturas y topics', 'El instalador funciona en una PC sin Java',
+      'La BD se crea en la carpeta del usuario', 'Manual de usuario con capturas', 'MkDocs publicado',
+      'Cada integrante tiene commits en todas las unidades', 'Reflexión técnica individual entregada'];
+    var marcados = Curso.almacen.leer('s16-check', []);
+    var cont = document.querySelector('[data-check]');
+    ITEMS.forEach(function (t, i) {
+      var cb = Curso.el('input', { type: 'checkbox' });
+      cb.checked = marcados.indexOf(i) >= 0;
+      cb.addEventListener('change', function () {
+        marcados = marcados.filter(function (x) { return x !== i; });
+        if (cb.checked) marcados.push(i);
+        Curso.almacen.guardar('s16-check', marcados);
+        resumen();
+      });
+      var lab = Curso.el('label', {}, [cb]);
+      lab.appendChild(document.createTextNode(' ' + t));
+      cont.appendChild(lab);
+    });
+    function resumen() {
+      var n = marcados.length;
+      document.querySelector('[data-resumen]').innerHTML = '<div class="estado ' + (n === ITEMS.length ? 'ok' : 'aviso') + '"><span class="icono">' + (n === ITEMS.length ? '🎓' : '📋') + '</span><div><strong>' + n + ' de ' + ITEMS.length + '</strong>' + (n === ITEMS.length ? '¡Listo para entregar!' : 'Completa lo pendiente antes del cierre.') + '</div></div>';
+    }
+    resumen();
+
+  })();
+  </script>
+</body>
+</html>

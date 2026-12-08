@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 · Modelado del dominio y relaciones · POO MiMarket</title>
+  <meta name="description" content="Tarjetas CRC, diagrama de clases UML, asociación, agregación y composición, enum, record, equals/hashCode y Lombok en el modelo de MiMarket.">
+  <link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">POO · <span>MiMarket</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Sesión 3 · <span data-dato="fecha"></span></span>
+      <h1>Modelado del dominio y relaciones</h1>
+      <p>Del mostrador de MiMarket al diagrama de clases: identifica las entidades con <strong>tarjetas CRC</strong>, decide el <strong>tipo de relación</strong> y escribe el modelo con <code>enum</code>, <code>record</code> y Lombok.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" href="#quiz">Ir al mini-quiz</a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El modelo de MiMarket, relación por relación</h2>
+      <p class="bajada">Cada paso ilumina las clases que intervienen. Avanza con los botones o con las flechas ← → del teclado.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+        <svg class="diagrama" role="img" aria-labelledby="svg-titulo svg-desc">
+          <title id="svg-titulo">Modelo de dominio de MiMarket</title>
+          <desc id="svg-desc">Producto se asocia con Categoria, Marca y UnidMedida; Usuario con Perfil; Cliente y Proveedor son independientes; ProductoResumen es un record.</desc>
+          <defs>
+            <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <g data-flechas></g>
+          <g data-nodos></g>
+        </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Laboratorio ===================== -->
+    <section id="laboratorio" aria-labelledby="t-lab">
+      <h2 id="t-lab">2. Laboratorio: ¿qué relación es?</h2>
+      <p class="bajada">Para cada par de clases elige el tipo de relación y luego comprueba tus respuestas.</p>
+      <div class="tarjeta">
+        <table class="tabla-lab" data-tabla></table>
+        <div class="lab-acciones">
+          <button class="boton primario" type="button" data-comprobar>Comprobar</button>
+          <button class="boton" type="button" data-limpiar>Limpiar</button>
+        </div>
+        <div data-resultado aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Elige una alternativa; la explicación aparece al instante. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div class="puntaje" data-quiz-puntaje aria-live="polite"></div>
+        <div data-quiz-preguntas></div>
+        <button class="boton chico" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-sesiones aria-label="Otras sesiones"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Programación Orientada a Objetos · UPeU · SysVentas · El progreso se guarda solo en tu navegador.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SESION = 3;
+    Curso.navegacion(SESION);
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      sesion: SESION,
+      diagrama: {
+  "ancho": 900,
+  "alto": 300,
+  "nodos": [
+    {
+      "id": "cat",
+      "x": 110,
+      "y": 60,
+      "w": 150,
+      "h": 50,
+      "texto": "Categoria"
+    },
+    {
+      "id": "marca",
+      "x": 110,
+      "y": 150,
+      "w": 150,
+      "h": 50,
+      "texto": "Marca"
+    },
+    {
+      "id": "um",
+      "x": 110,
+      "y": 240,
+      "w": 150,
+      "h": 50,
+      "texto": "UnidMedida"
+    },
+    {
+      "id": "prod",
+      "x": 360,
+      "y": 150,
+      "w": 170,
+      "h": 62,
+      "texto": "Producto",
+      "sub": "TipoProducto (enum)"
+    },
+    {
+      "id": "res",
+      "x": 360,
+      "y": 260,
+      "w": 190,
+      "h": 50,
+      "texto": "ProductoResumen",
+      "sub": "record"
+    },
+    {
+      "id": "cli",
+      "x": 610,
+      "y": 60,
+      "w": 150,
+      "h": 50,
+      "texto": "Cliente"
+    },
+    {
+      "id": "prov",
+      "x": 610,
+      "y": 150,
+      "w": 150,
+      "h": 50,
+      "texto": "Proveedor"
+    },
+    {
+      "id": "usu",
+      "x": 800,
+      "y": 150,
+      "w": 150,
+      "h": 50,
+      "texto": "Usuario"
+    },
+    {
+      "id": "perfil",
+      "x": 800,
+      "y": 60,
+      "w": 150,
+      "h": 50,
+      "texto": "Perfil"
+    },
+    {
+      "id": "acc",
+      "x": 800,
+      "y": 250,
+      "w": 150,
+      "h": 50,
+      "texto": "Acceso"
+    }
+  ],
+  "flechas": [
+    [
+      "prod",
+      "cat",
+      "ida"
+    ],
+    [
+      "prod",
+      "marca",
+      "ida"
+    ],
+    [
+      "prod",
+      "um",
+      "ida"
+    ],
+    [
+      "res",
+      "prod",
+      "ida"
+    ],
+    [
+      "usu",
+      "perfil",
+      "ida"
+    ],
+    [
+      "acc",
+      "perfil",
+      "ida"
+    ]
+  ]
+},
+      pasos: [
+  {
+    "titulo": "Tarjetas CRC",
+    "activos": [
+      "prod"
+    ],
+    "html": "<p><strong>C<\/strong>lase, <strong>R<\/strong>esponsabilidades, <strong>C<\/strong>olaboradores. Para <code>Producto<\/code>: <em>conoce<\/em> su precio y stock, <em>aumenta/disminuye<\/em> stock; <em>colabora<\/em> con Categoria, Marca y UnidMedida.<\/p><p>Regla práctica: los <strong>sustantivos<\/strong> del negocio son candidatos a clases; los <strong>verbos<\/strong>, a métodos.<\/p>"
+  },
+  {
+    "titulo": "Asociación: Producto → Categoria",
+    "activos": [
+      "prod",
+      "cat",
+      "marca",
+      "um"
+    ],
+    "html": "<p>Un producto <em>conoce<\/em> su categoría, marca y unidad, pero estas existen por sí solas. Es <strong>asociación<\/strong> (línea simple en UML).<\/p><pre><code>private Categoria idCategoria;\nprivate Marca idMarca;\nprivate UnidMedida idUnidad;<\/code><\/pre>"
+  },
+  {
+    "titulo": "Agregación y composición",
+    "activos": [
+      "usu",
+      "perfil",
+      "acc"
+    ],
+    "html": "<p><strong>Agregación<\/strong> (rombo vacío): el todo agrupa partes que sobreviven sin él. Un Perfil agrupa Accesos.<\/p><p><strong>Composición<\/strong> (rombo lleno): la parte <em>muere<\/em> con el todo. La verás en S4: <code>VentaDetalle<\/code> no existe sin <code>Venta<\/code>.<\/p>"
+  },
+  {
+    "titulo": "enum con atributos",
+    "activos": [
+      "prod"
+    ],
+    "html": "<p>Valores fijos del dominio se modelan con <code>enum<\/code>, no con <code>String<\/code> sueltos:<\/p><pre><code>public enum TipoProducto {\n    PRODUCTO, SERVICIO\n}<\/code><\/pre><p>El compilador rechaza valores inválidos y el <code>switch<\/code> puede ser exhaustivo.<\/p>"
+  },
+  {
+    "titulo": "record para datos inmutables",
+    "activos": [
+      "res",
+      "prod"
+    ],
+    "html": "<p>Un <code>record<\/code> es una clase de <strong>solo datos inmutables<\/strong>: genera constructor, accesores, <code>equals<\/code>, <code>hashCode<\/code> y <code>toString<\/code>.<\/p><pre><code>public record ProductoResumen(String nombre, String categoria, double valorInventario) { }<\/code><\/pre>"
+  },
+  {
+    "titulo": "equals, hashCode y toString",
+    "activos": [
+      "cli",
+      "prov"
+    ],
+    "html": "<p>Dos objetos con el mismo contenido son <code>equals<\/code> si así lo defines; <code>hashCode<\/code> debe ser coherente para usar <code>HashSet<\/code>/<code>HashMap<\/code>. <code>toString<\/code> da una representación legible.<\/p>"
+  },
+  {
+    "titulo": "Lombok reduce el código repetitivo",
+    "activos": [
+      "cat",
+      "marca",
+      "um",
+      "prod",
+      "cli",
+      "prov",
+      "usu",
+      "perfil",
+      "acc"
+    ],
+    "html": "<pre><code>@Data\n@NoArgsConstructor\n@AllArgsConstructor\n@Builder\npublic class Categoria {\n    private Long idCategoria;\n    private String nombre;\n}<\/code><\/pre><p><code>@Data<\/code> genera getters, setters, <code>equals<\/code>, <code>hashCode<\/code> y <code>toString<\/code> en tiempo de compilación. Cuidado: en relaciones bidireccionales puede causar recursión infinita en <code>toString<\/code>.<\/p>"
+  }
+]
+    });
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      sesion: SESION,
+      preguntas: [
+  {
+    "texto": "En una tarjeta CRC, ¿qué son los \"colaboradores\"?",
+    "opciones": [
+      "Los atributos privados",
+      "Las otras clases con las que la clase trabaja",
+      "Los integrantes del equipo"
+    ],
+    "correcta": 1,
+    "explicacion": "Colaboradores = clases que la clase necesita para cumplir sus responsabilidades."
+  },
+  {
+    "texto": "Rombo <strong>lleno<\/strong> en UML significa…",
+    "opciones": [
+      "Agregación",
+      "Composición",
+      "Herencia"
+    ],
+    "correcta": 1,
+    "explicacion": "Composición: la parte no sobrevive al todo (VentaDetalle respecto de Venta)."
+  },
+  {
+    "texto": "¿Cuál es una ventaja de usar <code>enum TipoProducto<\/code> en lugar de un <code>String<\/code>?",
+    "opciones": [
+      "Ocupa menos disco",
+      "El compilador impide valores inválidos",
+      "Permite herencia múltiple"
+    ],
+    "correcta": 1,
+    "explicacion": "Con String podrías escribir \"PRODUTO\" sin que nadie lo detecte."
+  },
+  {
+    "texto": "¿Qué NO genera automáticamente un <code>record<\/code>?",
+    "opciones": [
+      "Accesores",
+      "<code>equals<\/code> y <code>hashCode<\/code>",
+      "Setters"
+    ],
+    "correcta": 2,
+    "explicacion": "Los records son inmutables: no tienen setters."
+  },
+  {
+    "texto": "Si sobrescribes <code>equals<\/code>, también debes sobrescribir…",
+    "opciones": [
+      "<code>toString<\/code>",
+      "<code>hashCode<\/code>",
+      "<code>finalize<\/code>"
+    ],
+    "correcta": 1,
+    "explicacion": "Objetos iguales deben tener el mismo hashCode, o HashSet/HashMap fallarán."
+  },
+  {
+    "texto": "¿Cuándo actúa Lombok?",
+    "opciones": [
+      "En tiempo de ejecución",
+      "En tiempo de compilación (procesador de anotaciones)",
+      "Al hacer git push"
+    ],
+    "correcta": 1,
+    "explicacion": "Lombok genera el código durante la compilación; por eso el IDE necesita el plugin y el annotation processing."
+  }
+]
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    var PARES = [
+      ['Producto', 'Categoria', 'Asociación', 'La categoría existe aunque no haya productos; el producto solo la referencia.'],
+      ['Venta', 'VentaDetalle', 'Composición', 'Una línea de detalle no tiene sentido sin su venta: se crea y se borra con ella.'],
+      ['Perfil', 'Acceso', 'Agregación', 'Un perfil agrupa accesos que existen por sí mismos y pueden compartirse.'],
+      ['Venta', 'DocumentoComercial', 'Herencia', 'Una venta ES UN documento comercial (extends).'],
+      ['VentaService', 'Producto', 'Dependencia', 'El servicio usa productos dentro de un método, sin guardarlos como atributo.'],
+      ['Compra', 'CompraDetalle', 'Composición', 'Igual que la venta: el detalle pertenece a una sola compra.']
+    ];
+    var TIPOS = ['—', 'Asociación', 'Agregación', 'Composición', 'Herencia', 'Dependencia'];
+    var tabla = document.querySelector('[data-tabla]');
+    function dibujar() {
+      var h = '<tr><th>Clase A</th><th>Clase B</th><th>Relación</th><th></th></tr>';
+      PARES.forEach(function (p, i) {
+        h += '<tr><td><code>' + p[0] + '</code></td><td><code>' + p[1] + '</code></td><td><select data-i="' + i + '" aria-label="Relación entre ' + p[0] + ' y ' + p[1] + '">'
+          + TIPOS.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></td><td data-r="' + i + '"></td></tr>';
+      });
+      tabla.innerHTML = h;
+      document.querySelector('[data-resultado]').innerHTML = '';
+    }
+    document.querySelector('[data-comprobar]').addEventListener('click', function () {
+      var ok = 0;
+      PARES.forEach(function (p, i) {
+        var v = tabla.querySelector('[data-i="' + i + '"]').value;
+        var bien = v === p[2];
+        if (bien) ok++;
+        tabla.querySelector('[data-r="' + i + '"]').innerHTML = bien ? '✅' : '❌ <span class="estado-semana">' + p[2] + ': ' + p[3] + '</span>';
+      });
+      document.querySelector('[data-resultado]').innerHTML = '<div class="estado ' + (ok === PARES.length ? 'ok' : 'aviso') + '"><span class="icono">' + (ok === PARES.length ? '🎉' : '💡') + '</span><div><strong>' + ok + ' de ' + PARES.length + ' correctas</strong>Pregunta clave: ¿la parte puede existir sin el todo?</div></div>';
+    });
+    document.querySelector('[data-limpiar]').addEventListener('click', dibujar);
+    dibujar();
+
+  })();
+  </script>
+</body>
+</html>
