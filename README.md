@@ -5,11 +5,20 @@
 <p align="center">UPeU · EP Ingeniería de Sistemas · Ciclo 2 · Semestre 2027-1 · Docente: David Mamani Pari</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-21_LTS-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="Java" height="40" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/maven/maven-original.svg" alt="Maven" height="40" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/intellij/intellij-original.svg" alt="IntelliJ IDEA" height="40" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" height="40" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" />
   <img src="https://img.shields.io/badge/JavaFX-21-3C78D8?style=flat-square" alt="JavaFX 21" />
-  <img src="https://img.shields.io/badge/Maven-3.9-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven" />
-  <img src="https://img.shields.io/badge/H2-JDBC-1F6FB2?style=flat-square" alt="H2 con JDBC" />
-  <img src="https://img.shields.io/badge/Sitio-MkDocs_Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white" alt="MkDocs Material" />
+  <img src="https://img.shields.io/badge/H2-2.4-1F6FB2?style=flat-square" alt="H2 2.4" />
+  <img src="https://img.shields.io/badge/Lombok-1.18-BC4521?style=flat-square" alt="Lombok" />
   <a href="https://github.com/upeu271/271poo-corp-mimarket/actions/workflows/deploy.yml"><img src="https://github.com/upeu271/271poo-corp-mimarket/actions/workflows/deploy.yml/badge.svg" alt="Publicación del sitio" /></a>
 </p>
 
