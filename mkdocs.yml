@@ -8,6 +8,7 @@ docs_dir: docs
 
 nav:
   - Inicio: index.md
+  - Sílabo: silabo_curso_2027_1.md
   - Explicaciones interactivas: https://upeu271.github.io/271poo-corp-mimarket/interactivo/
   - Guía de Proyecto Sello:
       - Guía del proyecto: proyecto-sello/index.md
@@ -16,10 +17,6 @@ nav:
       - Producto U2: proyecto-sello/u2-producto.md
       - Producto U3 / Producto Final: proyecto-sello/u3-producto.md
       - Matriz de competencias: proyecto-sello/matriz-competencias.md
-  # Sílabo 2027-1: está en revisión y .gitignore lo excluye del repositorio.
-  # Cuando se apruebe, quita las dos líneas del .gitignore y descomenta estas:
-  # - Sílabo:
-  #     - Sílabo 2027-1: silabo_curso_2027_1.md
   - "I. Fundamentos de la POO":
       - "S1 - Entorno Java y repaso de fundamentos": sesiones/S01_Entorno_Repaso_Fundamentos.md
       - "S2 - Clases, objetos y encapsulamiento": sesiones/S02_Clases_Objetos_Encapsulamiento.md
