@@ -25,10 +25,11 @@ Trazabilidad `Competencia → Nivel → Sesión → Criterio de rúbrica → Pes
 | U2 | S9–S10, S12 | Implementa un CRUD persistente con formularios, tablas, eventos… | 20 % | ≥70 % en nivel B o superior | Pendiente |
 | U2 | S10, S12 | Gestiona objetos relacionados y sus reglas de asociación. | 15 % | ≥70 % en nivel B o superior | Pendiente |
 | U2 | S11, S12 | Desarrolla un flujo de negocio mediante cabecera y detalle… | 20 % | ≥70 % en nivel B o superior | Pendiente |
-| U3 | S13, S15 | Implementa control de acceso, sesión activa y asociación del usuario… | 25 % | ≥70 % en nivel B o superior | Pendiente |
-| U3 | S14, S15 | Construye consultas y filtros sobre el flujo principal… | 20 % | ≥70 % en nivel B o superior | Pendiente |
-| U3 | S13–S16 | Desarrolla un sistema funcional para un caso de negocio. | 30 % | ≥70 % en nivel B o superior | Pendiente |
+| U3 | S13, S15 | Implementa control de acceso, sesión activa y asociación del usuario… | 20 % | ≥70 % en nivel B o superior | Pendiente |
+| U3 | S14, S15 | Construye consultas y filtros sobre el flujo principal… | 15 % | ≥70 % en nivel B o superior | Pendiente |
+| U3 | S13–S16 | Desarrolla un sistema funcional para un caso de negocio. | 25 % | ≥70 % en nivel B o superior | Pendiente |
 | U3 | S15–S16 | Sustenta técnicamente la arquitectura, decisiones de diseño… | 25 % | ≥70 % en nivel B o superior | Pendiente |
+| U3 | S13–S14, S15 | Investiga temas o tópicos no vistos e implementa en su aplicación funcional. | 15 % | ≥70 % en nivel B o superior | Pendiente |
 
 **Tabla 2. Competencia general**
 

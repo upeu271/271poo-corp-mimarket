@@ -3695,6 +3695,7 @@ Tiempo: 3h fuera del aula.
 3. Mueve toda operación lenta a un `Task`.
 4. Empaqueta tu sistema con `jpackage` y pruébalo en otra computadora.
 5. Empieza el **manual de usuario** (capturas de cada pantalla y pasos de uso).
+6. Investiga e implementa en tu aplicación el **tema o tópico no visto** que propusiste en S13; documenta la fuente, la decisión técnica y la evidencia de que funciona.
 
 ### 4.2 Propósito
 
@@ -3741,6 +3742,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 - El archivo respeta el nombre solicitado.
 - Hay un documento PDF del flujo principal y dos reportes con filtros y totales consistentes.
 - Ninguna operación lenta congela la interfaz.
+- El tema o tópico no visto está implementado en la aplicación, con fuente citada y evidencia de funcionamiento.
 - La aplicación empaquetada abre en una computadora sin IntelliJ.
 - Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
@@ -3757,10 +3759,11 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 
 | Criterio | Peso (%) | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Nivel obtenido |
 |---|---:|---|---|---|---|---:|
-| 1. Consultas y filtros sobre el flujo principal con resultados consistentes | 35 | Dos o más reportes con filtros, totales y exclusión de anulados. | Un reporte completo. | Reportes sin filtros. | Sin reportes. | |
-| 2. Documento de salida del flujo | 25 | PDF con vista previa, coherente con los datos y totales. | PDF sin vista previa. | Documento incompleto. | Sin documento. | |
-| 3. Sistema funcional y distribuible | 25 | Ejecutable probado en otra computadora. | Ejecutable solo probado localmente. | Solo corre desde IntelliJ. | No ejecuta. | |
+| 1. Consultas y filtros sobre el flujo principal con resultados consistentes | 30 | Dos o más reportes con filtros, totales y exclusión de anulados. | Un reporte completo. | Reportes sin filtros. | Sin reportes. | |
+| 2. Documento de salida del flujo | 20 | PDF con vista previa, coherente con los datos y totales. | PDF sin vista previa. | Documento incompleto. | Sin documento. | |
+| 3. Sistema funcional y distribuible | 20 | Ejecutable probado en otra computadora. | Ejecutable solo probado localmente. | Solo corre desde IntelliJ. | No ejecuta. | |
 | 4. Interfaz responsiva (concurrencia)* | 15 | Toda operación lenta en `Task`. | Parcial. | La interfaz se congela. | Sin evidencia. | |
+| 5. Investigación de un tema no visto en clase | 15 | Implementado, integrado, con fuente y decisión técnica explicadas. | Implementado con explicación parcial. | Investigado pero no integrado. | No presenta tema. | |
 
 \* Agregado manual (el criterio no es cita literal del sílabo).
 

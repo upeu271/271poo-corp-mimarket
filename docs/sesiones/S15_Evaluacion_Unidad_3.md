@@ -38,6 +38,7 @@ La referencia es `SysVentas` completo (rama `main` tras S14). El producto de tu 
 - [ ] El **manual de usuario** tiene una captura y los pasos de cada pantalla.
 - [ ] El `README` describe arquitectura, modelo ER, cómo compilar y cómo ejecutar.
 - [ ] Cada integrante documentó su **aporte individual** con enlaces a sus commits.
+- [ ] El **tema o tópico no visto** que investigaste está integrado en el sistema y puedes explicar su fuente y tus decisiones.
 - [ ] Preparaste el guion de demostración: login → operación principal → comprobante → reporte → cerrar sesión.
 
 ## 3. Evaluación teórico-práctica (todo el curso)
@@ -86,6 +87,7 @@ Criterios mínimos de aceptación:
 
 - El sistema incluye control de acceso, sesión asociada a las operaciones, CRUD, flujo cabecera–detalle, consultas con filtros y persistencia.
 - El ejecutable abre en otra computadora.
+- El sistema integra un tema o tópico no visto en clase, investigado e implementado por el equipo.
 - Cada integrante responde individualmente al menos una pregunta de la Tabla 2.
 
 ## 5. Rúbrica de evaluación

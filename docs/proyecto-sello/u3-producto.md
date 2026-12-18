@@ -6,7 +6,7 @@
 
 **Sistema funcional orientado a objetos integrado para un proceso de negocio.**
 
-Sistema de escritorio funcional que aplica programación orientada a objetos a un proceso de negocio, incorporando control de acceso, sesión, consultas, modelo de dominio, arquitectura por capas, persistencia, interfaz gráfica, evidencias y sustentación técnica.
+Sistema de escritorio funcional que aplica programación orientada a objetos a un proceso de negocio, incorporando control de acceso, sesión, consultas, modelo de dominio, arquitectura por capas, persistencia, interfaz gráfica, un tema o tópico investigado e implementado por el estudiante, evidencias y sustentación técnica.
 
 ## 1. Componentes del producto
 
@@ -21,6 +21,7 @@ Sistema de escritorio funcional que aplica programación orientada a objetos a u
 | Comprobante en PDF (OpenPDF) e impresión | Evidencia del proceso | S14 |
 | Reportes con filtros por fecha, cliente y estado | Consultas sobre el flujo principal | S14 |
 | Paquete `jpackage` (*app-image* o instalador) | Distribución | S14 |
+| Tema o tópico no visto en clase, investigado e implementado | Investigación formativa | S13–S14 |
 | Manual de usuario + MkDocs del equipo | Documentación | S14–S15 |
 
 **Figura 1. Producto final completo**
@@ -41,16 +42,17 @@ flowchart TB
 
 ## 2. Rúbrica de evaluación
 
-Los criterios se copian literalmente del sílabo. El cuarto criterio es la sustentación y se califica con los subaspectos de la Tabla 3.
+Los criterios se copian literalmente del sílabo. El cuarto criterio es la sustentación y se califica con los subaspectos de la Tabla 3. El quinto criterio (investigación formativa) se evidencia con el tema propuesto en S13, implementado en S14 y documentado con su fuente.
 
 **Tabla 2. Rúbrica de evaluación**
 
 | Criterio | Peso | CE / Nivel | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Calificación obtenida |
 |---|---:|---|---|---|---|---|---:|
-| 1. Implementa control de acceso, sesión activa y asociación del usuario con las operaciones realizadas. | 25 | CE-N1 | Contraseñas con *hash*, menú por perfil y usuario registrado en cada operación. | Login y sesión correctos; perfil sin efecto en el menú. | Login con contraseña en texto plano. | Sin control de acceso. | |
-| 2. Construye consultas y filtros sobre el flujo principal y presenta resultados consistentes. | 20 | CE-N1 | Filtros combinados, totales correctos y exportación o PDF. | Consultas correctas con un solo filtro. | Listados sin filtros. | Sin consultas. | |
-| 3. Desarrolla un sistema funcional para un caso de negocio. | 30 | CE-N1 | Sistema completo, instalable y estable para un negocio real. | Funcional con fallos menores. | Flujos incompletos. | No ejecuta. | |
+| 1. Implementa control de acceso, sesión activa y asociación del usuario con las operaciones realizadas. | 20 | CE-N1 | Contraseñas con *hash*, menú por perfil y usuario registrado en cada operación. | Login y sesión correctos; perfil sin efecto en el menú. | Login con contraseña en texto plano. | Sin control de acceso. | |
+| 2. Construye consultas y filtros sobre el flujo principal y presenta resultados consistentes. | 15 | CE-N1 | Filtros combinados, totales correctos y exportación o PDF. | Consultas correctas con un solo filtro. | Listados sin filtros. | Sin consultas. | |
+| 3. Desarrolla un sistema funcional para un caso de negocio. | 25 | CE-N1 | Sistema completo, instalable y estable para un negocio real. | Funcional con fallos menores. | Flujos incompletos. | No ejecuta. | |
 | 4. Sustenta técnicamente la arquitectura, decisiones de diseño, aporte individual y funcionamiento del producto final. | 25 | CE-N1 + CG | Cumple los 6 subaspectos. | Cumple 4–5. | Cumple 2–3. | Cumple 0–1. | |
+| 5. Investiga temas o tópicos no vistos e implementa en su aplicación funcional. | 15 | CE-N1 + CG | Tema no visto con fuente citada, implementado, integrado al producto y explicado con sus decisiones. | Implementado e integrado, con explicación o fuente parcial. | Investigado y descrito, pero no integrado al producto. | No presenta tema investigado. | |
 
 Nota final = suma de (`Peso` / 100 × `Puntos de la calificación obtenida`) = ____ / 20.
 

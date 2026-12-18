@@ -1318,6 +1318,7 @@ Tiempo: 3h fuera del aula.
 2. Define al menos dos perfiles con menús distintos y demuestra la diferencia.
 3. Asocia el usuario de la sesión a la operación principal de tu negocio.
 4. Agrega al menos una preferencia persistente (tema o idioma).
+5. Elige un **tema o tópico no visto en clase** (investigación formativa) y propónselo al docente: qué es, para qué lo usarás en tu producto y qué fuente consultarás. Lo implementarás en S14.
 
 ### 4.2 Propósito
 
@@ -1365,6 +1366,7 @@ Si alguien copiara tu base de datos, ¿qué podría hacer con la tabla de usuari
 - Ninguna clave se guarda en texto plano; el login no revela qué dato falló.
 - Hay al menos dos perfiles con menús distintos y la operación principal guarda el usuario.
 - Hay al menos una preferencia que se conserva entre ejecuciones.
+- Incluye la propuesta del tema no visto: qué es, utilidad para el producto y fuente.
 - Cada captura muestra reloj y usuario o perfil; las fechas son coherentes con los commits de GitHub.
 - Incluye un error o hallazgo, la reflexión y el Anexo de feedback.
 
